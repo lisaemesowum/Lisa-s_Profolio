@@ -1,10 +1,12 @@
-import React from "react";
+import React, { useRef } from "react";
 // === importing my router
 import { NavLink } from "react-router-dom";
-import LogoDark from "../../assets/images/LogoDark.png";
-import LogoWhite from "../../assets/images/LogoWhite.png";
+import Logodark from "../../assets/images/Logodark (2).png";
+import LogoWhite from "../../assets/images/LogoWhite (2).png";
 // ===== css
-import "../pages/styling/NavBar.css";
+import "../pages/styling/Navbar.css";
+// icons
+import { FaBars, FaTimes } from "react-icons/fa";
 
 // toggle for darkmode and light mode
 import { MdDarkMode, MdLightMode } from "react-icons/md";
@@ -12,46 +14,62 @@ import { MdDarkMode, MdLightMode } from "react-icons/md";
 function NavBar({ theme, setTheme }) {
   // when you click the button it will change the theme from light to dark and vice versa
   const toggleTheme = () => {
-    theme == "light" ? setTheme("dark") : setTheme("light");
+    theme === "light" ? setTheme("dark") : setTheme("light");
+  };
+  //
+  const navRef = useRef();
+  const showNavbar = () => {
+    navRef.current.classList.toggle("responsive_nav");
   };
   return (
-    <div className="nav-bar">
+    <header className="nav-bar">
       {/* logo ==========*/}
       {/* change to logo white : logo_white */}
       <img
-        src={theme == "light" ? LogoDark : LogoWhite}
+        src={theme === "light" ? Logodark : LogoWhite}
         alt="Logo"
         className="logo-img"
       />
-      {/* ------------------------- */}
-      <ul>
-        <li>
-          <NavLink to="/">Home</NavLink>
-        </li>
-        <li>
-          <NavLink to="/About">About</NavLink>
-        </li>
-        <li>
-          <NavLink to="/Experience">Experience</NavLink>
-        </li>
-        <li>
-          <NavLink to="/Projects">Projects</NavLink>
-        </li>
-        <li>
-          <NavLink to="/Resume">Resume</NavLink>
-        </li>
-        <li>
-          <NavLink to="/Contact">Contact</NavLink>
-        </li>
-      </ul>
-      {/* dark mode amd light mode */}
-      <button onClick={toggleTheme} className="dark-mode-btn">
-        {/* for dark mode and light mode icons */}
-        {theme == "light" ? <MdDarkMode /> : <MdLightMode />}
+      <nav ref={navRef}>
+        {/* ------------------------- */}
+        <ul>
+          <li>
+            <NavLink to="/">Home</NavLink>
+          </li>
+          <li>
+            <NavLink to="/About">About</NavLink>
+          </li>
+          <li>
+            <NavLink to="/Experience">Experience</NavLink>
+          </li>
+          <li>
+            <NavLink to="/Projects">Projects</NavLink>
+          </li>
+          <li>
+            <NavLink to="/Resume">Resume</NavLink>
+          </li>
+          <li>
+            <NavLink to="/Contact">Contact</NavLink>
+          </li>
+        </ul>
+        {/* dark mode amd light mode */}
+        <button onClick={toggleTheme} className="dark-mode-btn">
+          {/* for dark mode and light mode icons */}
+          {theme === "light" ? (
+            <MdDarkMode className="DarkMODE" />
+          ) : (
+            <MdLightMode className="LightMODE" />
+          )}
+        </button>
+        {/* ------------- responsive ----------- */}
+        <button onClick={showNavbar} className="nav-btn nav-close-btn">
+          <FaTimes />
+        </button>
+      </nav>
+      <button className="nav-btn" onClick={showNavbar}>
+        <FaBars />
       </button>
-      {/* ------------- responsive ----------- */}
-      <button></button>
-    </div>
+    </header>
   );
 }
 
