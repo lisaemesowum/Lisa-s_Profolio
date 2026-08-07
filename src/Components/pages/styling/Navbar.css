@@ -91,14 +91,34 @@ nav ul li a.active {
 
 /* ============================================RESPONSIVE ===================================================================================== */
 @media only screen and (max-width: 1024px) {
-  .nav-btn {
+  /* Hamburger Button */
+  /* Show the hamburger button */
+  .nav-bar > .nav-btn {
+    display: block;
+    z-index: 1001;
+  }
+
+  /* Hide the close button initially */
+  .nav-close-btn {
+    display: none;
+  }
+
+  /* Show the close button when the menu is open */
+  nav.responsive_nav .nav-close-btn {
     display: block;
   }
 
+  /* Hide the hamburger when the menu is open */
+  nav.responsive_nav ~ .nav-btn {
+    display: none;
+  }
+
+  /* Mobile Menu */
   nav {
     position: fixed;
     top: 0;
     left: 0;
+
     width: 100%;
     height: 100vh;
 
@@ -107,41 +127,60 @@ nav ul li a.active {
     justify-content: center;
     align-items: center;
 
-    /* Light Mode */
     background: #fff;
 
     transform: translateY(-100%);
     transition: transform 0.5s ease;
 
-    z-index: 999;
+    z-index: 1000;
   }
 
-  /* Dark Mode */
+  /* Dark Mode Background */
   .dark nav {
     background: #000;
   }
 
+  /* Menu Items */
   nav ul {
+    display: flex;
     flex-direction: column;
+    justify-content: center;
+    align-items: center;
     gap: 30px;
+    padding: 0;
   }
 
+  /* Light Mode Text */
   nav ul li a {
-    color: white;
+    color: #000;
     font-size: 1.5rem;
   }
 
+  /* Dark Mode Text */
+  .dark nav ul li a {
+    color: #fff;
+  }
+
+  /* Open Menu */
   .responsive_nav {
     transform: translateY(0);
   }
 
+  /* Close (X) Button */
   .nav-close-btn {
     position: absolute;
     top: 30px;
     right: 30px;
+    font-size: 2rem;
   }
-  nav ul li a {
-    color: #000;
+
+  /* Dark Mode Button - Move beside the X */
+  .dark-mode-btn {
+    position: absolute;
+    top: 30px;
+    right: 90px; /* beside the X button */
+    margin: 0;
+    font-size: 2rem;
   }
 
   /* Light Mode Icons */
@@ -154,11 +193,6 @@ nav ul li a.active {
   .dark .nav-btn,
   .dark .dark-mode-btn {
     color: #fff;
-  }
-
-  .dark-mode-btn {
-    margin-left: 0;
-    margin-top: 20px;
   }
 }
 
