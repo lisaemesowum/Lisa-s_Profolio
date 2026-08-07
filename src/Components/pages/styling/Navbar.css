@@ -8,6 +8,8 @@
   background: #fff;
   border-radius: 50px;
   transition: 0.4s;
+     position: fixed;
+       top: 20px;
 }
 
 .logo-img {
