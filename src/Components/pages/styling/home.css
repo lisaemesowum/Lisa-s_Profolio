@@ -1,12 +1,16 @@
 .home {
-  /* background-color: white; */
   width: 100%;
-  height: 100dvh;
+  /* height: 100dvh; */
   padding: min(5em, 8%);
   scrollbar-width: none;
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-direction: column;
+  border: 1px solid gold;
+  border-top: none;
+  border-left: none;
+  border-right: none;
 }
 .container {
   display: flex;
@@ -23,11 +27,12 @@
   width: clamp(120px, 15vw, 180px);
   position: relative;
   z-index: 1;
+  height: auto;
 }
 @import url("https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Cormorant:ital,wght@0,300..700;1,300..700&family=Libertinus+Serif+Display&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&family=Lora:ital,wght@0,400..700;1,400..700&family=Montagu+Slab:opsz,wght@16..144,100..700&family=Patua+One&family=Philosopher:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
 .container .homeText {
   position: absolute;
-  top: 18%;
+  top: 7%;
   font-family: "Patua One", serif;
   color: white;
   font-size: clamp(1.2rem, 4vw, 2rem);
@@ -47,5 +52,78 @@
   line-height: 1.6;
   text-align: center;
   color: white;
-  margin: 0 auto;
+  margin: 0 auto 30px auto;
+}
+
+/* -------------------image */
+.home_container {
+  width: 100%;
+  max-width: clamp(280px, 45vw, 450px);
+  background-color: gold;
+  margin: 20px auto 30px auto; /* Merged margins cleanly */
+  z-index: 1;
+  border-radius: 50%;
+  aspect-ratio: 1 / 1;
+  /* overflow: hidden; */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.home_image {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* The actual portrait photo of Lisa */
+.home_image img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-47%, -48%) scale(0.9);
+  width: 100%;
+  /* height: 100%; */
+  object-fit: cover;
+  object-position: center;
+}
+.cv-area{
+    position: relative;
+    width: 100%;
+    display: flex;         
+    justify-content: center; 
+    align-items: center;   
+    margin: 10px 0; 
+}
+/* ----------- */
+.download-btn {
+   display: inline-block; 
+  background-color: gold;
+  color: #111;
+  font-family: "Philosopher", sans-serif;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+  
+  padding: clamp(10px, 2vw, 14px) clamp(24px, 4vw, 36px);
+  font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+  
+  border-radius: 50px;
+  margin: 0; 
+  
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  margin-bottom: 40px;
+}
+
+/* Hover States */
+.download-btn:hover {
+  background-color: #fff;
+  transform: translateY(-3px); 
+  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.3);
+}
+
+.download-btn:active {
+  transform: translateY(-1px);
 }
