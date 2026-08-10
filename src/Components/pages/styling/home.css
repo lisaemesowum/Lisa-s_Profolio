@@ -11,6 +11,7 @@
   border-top: none;
   border-left: none;
   border-right: none;
+  
 }
 .container {
   display: flex;
@@ -37,12 +38,18 @@
   color: white;
   font-size: clamp(1.2rem, 4vw, 2rem);
 }
+.container .homeText.light {
+  color: #1a1a1a;
+}
 .home-name {
   margin-bottom: 25px;
   margin-top: 20px;
   font-size: clamp(2rem, 6vw, 4rem);
   font-family: "Philosopher", sans-serif;
   color: white;
+}
+.home.light .home-name {
+  color: #1a1a1a; 
 }
 .home-paragraph {
   /* Using fluid font size for the paragraph text */
@@ -54,7 +61,17 @@
   color: white;
   margin: 0 auto 30px auto;
 }
-
+.home.light .home-paragraph {
+  color: #2d2d2d; /* Light Mode override for paragraph */
+}
+.home_container.light {
+  background-color: #1a1a1a;
+}
+.download-btn.light {
+  background-color: #1a1a1a;
+  color: gold;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
 /* -------------------image */
 .home_container {
   width: 100%;
@@ -126,4 +143,8 @@
 
 .download-btn:active {
   transform: translateY(-1px);
+}
+/* light -------------- */
+.home_container.light{
+    background-color: black;
 }

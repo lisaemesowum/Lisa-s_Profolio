@@ -23,6 +23,9 @@ function App() {
 
   useEffect(() => {
     localStorage.setItem("current_theme", theme);
+
+    document.body.classList.remove("light", "dark");
+    document.body.classList.add(theme);
   }, [theme]);
 
   return (
@@ -32,13 +35,13 @@ function App() {
           {/* for the prop */}
           <Navbar theme={theme} setTheme={setTheme} />
           <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/About" element={<About />} />
-            <Route path="/Experience" element={<Experience />} />
-            <Route path="/Projects" element={<Projects />} />
-            <Route path="/Resume" element={<Resume />} />
-            <Route path="/Contact" element={<Contact />} />
-            <Route path="/Footer" element={<Footer />} />
+            <Route path="/" element={<Home theme={theme} />} />
+            <Route path="/About" element={<About theme={theme} />} />
+            <Route path="/Experience" element={<Experience  theme={theme}/>} />
+            <Route path="/Projects" element={<Projects theme={theme} />} />
+            <Route path="/Resume" element={<Resume  theme={theme}/>} />
+            <Route path="/Contact" element={<Contact theme={theme} />} />
+            <Route path="/Footer" element={<Footer  theme={theme}/>} />
           </Routes>
           <Footer />
         </BrowserRouter>
