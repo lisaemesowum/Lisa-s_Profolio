@@ -11,7 +11,7 @@ function Home({ theme }) {
           <img src={bubble} alt="Bubble decoration" />
           <h1 className="homeText">Hello!</h1>
           
-          <h1 className="home-name">I'm Lisa Emesowum</h1>
+          <h1 className="home-name">I'm Lisa Emesowum Amarachi</h1>
           <p className="home-paragraph">
             Software Engineering Student & Tech Explorer. I love pushing
             boundaries, trying out new frameworks, and turning fresh ideas into
