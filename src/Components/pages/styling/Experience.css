@@ -5,7 +5,7 @@
   display: flex;
   overflow: hidden;
   flex-direction: column;
-    padding: min(5em, 8%);
+  padding: min(5em, 8%);
 }
 .experience-content {
   display: flex;
@@ -15,8 +15,8 @@
   width: 100%;
   padding: 40px 20px;
 }
-.experience-content.light h2{
-    color: white;
+.experience-content.light h2 {
+  color: white;
 }
 .experience-content h2 {
   font-size: clamp(24px, 5vw, 40px);
@@ -36,8 +36,11 @@
   max-width: 800px;
   color: white;
 }
-.experience-content p{
-    color: black;
+.experience-content.dark p{
+  color:white ;
+}
+.experience-content p {
+  color: black;
 }
 .youtubeText {
   text-align: center;
@@ -45,30 +48,100 @@
   margin-top: 15px;
   font-style: italic;
   font-weight: 300;
-  color: white
+  color: white;
 }
 .youtubeText a {
   color: gold;
   text-decoration: solid;
   font-style: italic;
 }
-.youtubeText.light a{
-    color: black;
+.youtubeText.light a {
+  color: black;
 }
-.experiance-tap{
-    transform: rotate(-90deg);
-    margin-left: 10px;
+.experiance-tap {
+  transform: rotate(-90deg);
+  margin-left: 10px;
 }
-.experience-grid-container{
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
-    /* grid-template-rows: repeat(7,1fr); */
-    gap: 20px;
-    width: 100%;
+.experience-grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+  gap: 24px;
+  padding: 20px;
+  width: 100%;
+   margin: 0 auto;
+  max-width: 1200px;
+  align-items: start;
 }
-.experience-grid-container .experience-grid{
-    border-radius: 5px;
-    padding: 30px , 20px;
-    background-color: black;
-    color: white;
+.experience-card {
+  background-color: #ffffff; 
+  border: 2px solid gold;
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.experience-card.dark{
+  background-color: gold;
+}
+.experience-card h1 {
+  margin-top: 0;
+  margin-bottom: 12px;
+  color: #333333;
+   font-size: clamp(1.4rem, 4vw + 1rem, 1rem);
+}
+
+.experience-card p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #555555;
+  margin-bottom: 12px;
+}
+
+/* Vlog button layout */
+.experience-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  color: red;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.experience-action{
+   margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16px;
+}
+.experience-readmore{
+   background: none;
+  border: none;
+  color: goldenrod;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  transition: color 0.2s ease;
+}
+.experience-readmore:hover{
+    color:rgb(165, 143, 22);
+}
+.experience-more-content{
+  animation: fadeIn 0.3s ease;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
