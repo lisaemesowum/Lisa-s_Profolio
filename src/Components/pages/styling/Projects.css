@@ -17,48 +17,66 @@
 .projects-content h1 {
   font-size: clamp(24px, 5vw, 40px);
   font-weight: 700;
-  margin: 0;
+  margin: 0 0 20px 0;
   margin-bottom: 20px;
   text-align: center;
   color: white;
 }
-.projects-content p {
-  font-size: 19px;
-  margin-bottom: 10px;
+.projects-content .projects-subtitle {
+  font-size: clamp(16px, 2.5vw, 19px);
+  margin-bottom: 30px;
   font-style: italic;
   text-align: center;
   line-height: 1.6;
   width: 100%;
   max-width: 800px;
+  color: white;
+}
+.projects-subtitle.light {
+  color: black;
 }
 .project-old-new {
   width: 100%;
   display: flex;
   justify-content: space-evenly;
   align-items: center;
-  padding: 20px;
+  padding: 10px 0 30px 0;
   gap: 15px;
 }
 .project-old-new button {
   width: 100%;
-  max-width: 200px;
+  max-width: 160px;
   padding: 0.8rem 1.5rem;
-  font-size: clamp(0.9rem, 2vw, 1.2rem);
-  max-width: 250px;
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
   cursor: pointer;
   border-radius: 6px;
   border: none;
+  background-color: #e0e0e0;
+  color: #333;
+  transition: all 0.2s ease;
+}
+.project-old-new.light button {
+  background-color: black;
+  color: gold;
 }
 .project-old-new button.active {
-  background-color:gold;
+  background-color: gold;
   color: #fff;
+  font-weight: 600;
   box-shadow: 0 4px 10px rgba(0, 112, 243, 0.2);
+}
+.project-old-new.light button.active {
+  background-color: rgb(0, 0, 0);
+}
+/* Display Canvas Wrapper */
+.project-list-display {
+  width: 100%;
 }
 .project-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 25px;
-  padding: 10px 0;
+  width: 100%;
 }
 .project-card {
   background: #fff;
@@ -68,35 +86,34 @@
   display: flex;
   flex-direction: column;
   text-align: left;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
-
-
+.project-card.light {
+  background: black;
+  box-shadow: 0 4px 15px rgba(243, 229, 229, 0.534);
+}
 .project-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
 }
-
 /* Card Images & Placeholders */
 .project-image-wrapper {
   width: 100%;
   height: 180px;
   background-color: #f7f7f7;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   overflow: hidden;
   border-bottom: 1px solid #eee;
 }
-
+.project-image-wrapper.light {
+  background-color: black;
+  border-bottom: 1px solid black;
+}
 .project-image-wrapper img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.project-placeholder {
-  font-size: 3.5rem;
 }
 
 /* Card Content Details */
@@ -112,15 +129,24 @@
   font-size: 1.3rem;
   color: #222;
 }
+.project-info.light h3 {
+  color: gold;
+}
 
 .project-info p {
   margin: 6px 0;
   font-size: 0.95rem;
   color: #555;
 }
+.project-info.light p {
+  color: white;
+}
 
 .project-info strong {
   color: #333;
+}
+.project-info.light strong {
+  color: gold;
 }
 
 /* Dynamic Button/Link inside card */
@@ -129,7 +155,7 @@
   text-align: center;
   margin-top: auto;
   padding: 12px;
-  background-color: #222;
+  background-color: gold;
   color: #fff;
   text-decoration: none;
   border-radius: 6px;
@@ -138,15 +164,17 @@
 }
 
 .project-info a:hover {
-  background-color: #0070f3;
+  background-color: white;
+  color: black;
 }
 
 /* Empty State styling */
 .project-no-items {
   padding: 50px 20px;
-  background: #fdfdfd;
-  border: 2px dashed #ddd;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px dashed #444;
   border-radius: 12px;
-  color: #777;
+  color: #aaa;
   font-size: 1.1rem;
+  text-align: center;
 }
