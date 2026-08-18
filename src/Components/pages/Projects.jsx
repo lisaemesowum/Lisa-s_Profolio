@@ -1,5 +1,15 @@
 import React, { useState } from "react";
 import "../pages/styling/Projects.css";
+import Slick from "../../assets/images/slick.png"
+import Todo from "../../assets/images/TodoList.png"
+import Console from "../../assets/images/consolecalculator.png"
+import springboot from "../../assets/images/springboot.png"
+import villa from "../../assets/images/villa.png"
+import jobhive from "../../assets/images/jobhive.png"
+import naijamed from "../../assets/images/naijamed.jpeg"
+import flutter from "../../assets/images/flutter.png"
+import django from "../../assets/images/django.png"
+
 
 export default function Projects({ theme }) {
   const [view, setView] = useState("old");
@@ -11,7 +21,7 @@ export default function Projects({ theme }) {
       frameWork: "HTML AND CSS",
       link: "slick-clone.vercel.app",
       date: "May 21, 2025",
-      image: "src/assets/images/slick.png",
+      image: Slick,
     },
     {
       id: 2,
@@ -19,7 +29,7 @@ export default function Projects({ theme }) {
       frameWork: "HTML AND CSS",
       link: "todo-list-reactjs-seven.vercel.app",
       date: "Jun 5, 2025",
-      image: "src/assets/images/TodoList.png",
+      image: Todo,
     },
     {
       id: 3,
@@ -27,7 +37,7 @@ export default function Projects({ theme }) {
       frameWork: "Java Console",
       link: "https://github.com/lisaemesowum/Console-Calculator-java",
       date: "Aug 27, 2025",
-      image: "src/assets/images/consolecalculator.png",
+      image: Console,
     },
     {
       id: 4,
@@ -35,7 +45,7 @@ export default function Projects({ theme }) {
       frameWork: "Java SpringBoot",
       link: "https://github.com/lisaemesowum/TASK_MANAGEMENT_SYSTEM_SPRINGBOOT/blob/master/src/main/java/com/TaskManagement/TASK_MANAGEMENT_SYSTEM_SPRINGBOOT/User/model/User.java",
       date: "Nov 15, 2025",
-      image: "src/assets/images/springboot.png",
+      image: springboot,
     },
     {
       id: 5,
@@ -43,7 +53,7 @@ export default function Projects({ theme }) {
       frameWork: "Reactjs and Java(Backend not yet deployed) ",
       link: "properties-management-system-l2d9.vercel.app/",
       date: "Nov 21, 2025",
-      image: "src/assets/images/villa.png",
+      image: villa,
     },
     {
       id: 6,
@@ -51,7 +61,7 @@ export default function Projects({ theme }) {
       frameWork: "Reactjs",
       link: "job-hive-project.vercel.app",
       date: "Dec 15, 2025",
-      image: "src/assets/images/jobhive.png",
+      image: jobhive,
     },
   ];
   // ------------------- new -   -----------------
@@ -62,7 +72,7 @@ export default function Projects({ theme }) {
       frameWork: "Flutter - (APK Ready)",
       link: "https://github.com/lisaemesowum/naijameds",
       date: "June 18, 2026",
-      image: "src/assets/images/naijamed.jpeg",
+      image: naijamed,
     },
     {
       id: 2,
@@ -70,7 +80,7 @@ export default function Projects({ theme }) {
       frameWork: "Flutter",
       link: "https://github.com/lisaemesowum/instragram_app",
       date: "Mar 27, 2026",
-      image: "src/assets/images/flutter.png",
+      image: flutter,
     },
     {
       id: 3,
@@ -78,7 +88,7 @@ export default function Projects({ theme }) {
       frameWork: "Django",
       link: "https://github.com/lisaemesowum/Event-Booking-Api",
       date: "Aug 10, 2026",
-      image: "src/assets/images/django.png",
+      image: django,
     },
   ];
   const projects = view === "old" ? oldItems : NewItem;
