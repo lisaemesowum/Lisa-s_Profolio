@@ -2,32 +2,37 @@ import React from "react";
 import "../pages/styling/home.css";
 import bubble from "../../assets/images/bubble.png";
 import Lisa from "../../assets/images/coverPhoto_Lisa.png";
-
+import Html from "../../assets/skills/Html .png";
+import Css from "../../assets/skills/Css.png";
+import django from "../../assets/skills/django.png";
+import PostgreSql from "../../assets/skills/PostgreSql.png";
+import java from "../../assets/skills/java.png";
+import Reactjs from "../../assets/skills/Reactjs (2).png";
 function Home({ theme }) {
   const skills = [
     {
       id: 1,
-      skills: "src/assets/skills/Html .png",
+      skills: Html,
     },
     {
       id: 2,
-      skills: "src/assets/skills/Css.png",
+      skills: Css,
     },
     {
       id: 3,
-      skills: "src/assets/skills/PostgreSql.png",
+      skills: PostgreSql,
     },
     {
       id: 4,
-      skills: "src/assets/skills/Reactjs (2).png",
+      skills: Reactjs,
     },
     {
       id: 5,
-      skills: "src/assets/skills/java.png",
+      skills: java,
     },
     {
       id: 6,
-      skills: "src/assets/skills/django.png",
+      skills: django,
     },
   ];
   return (
