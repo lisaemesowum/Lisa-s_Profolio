@@ -14,7 +14,9 @@ function About({ theme }) {
         <img src={LisaAbout} alt="Lisa Emesowum" />
 
         <div className={`image-name ${theme}`}>
-          <h2 className={`about-texts ${theme}`}>Lisa Emesowum <PiButterflyDuotone /></h2>
+          <h2 className={`about-texts ${theme}`}>
+            Lisa Emesowum <PiButterflyDuotone />
+          </h2>
           <p className={`about-texts ${theme}`}>FULL-STACK DEVELOPER</p>
         </div>
       </div>
@@ -32,30 +34,32 @@ function About({ theme }) {
           <span className={`about-lisa ${theme}`}>
             <strong>Lisa Emesowum Amarachi</strong>
           </span>
-          , a passionate and motivated developer currently studing full-stack
-          web development at Aptech. i'm committed to mastering both frontend
+          , a passionate and motivated developer currently studying full-stack
+          web development at Aptech. I'm committed to mastering both frontend
           and backend technologies.
         </p>
 
         <p className={`about-text ${theme}`}>
-          Right now, i'm exploring every side of web development to find my
-          perfect fit. my goal is to build real world project, secure my very
+          Right now, I'm exploring every side of web development to find my
+          perfect fit. My goal is to build real-world projects, secure my very
           first tech job, and one day create something impactful under my own
           name.
         </p>
 
         <p className={`about-text ${theme}`}>
           I thrive on learning quickly, solving challenges, and improving every
-          day, one thing i am sure about myself is onces i am giving a project,
-          i dont sleep till am done.
+          day. One thing I am sure about is that once I am given a project, I
+          don't sleep until I'm done.
         </p>
 
         <p className={`about-text ${theme}`}>
-          In as much i love to code, i also enjoy watching and playing my
-          favourite sports, football and basketball.
+          As much as I love to code, I also enjoy watching and playing my
+          favorite sports, football and basketball.
         </p>
 
-        <p className={`about-text ${theme}`}>Let's connect, build, and create something awesome together</p>
+        <p className={`about-text ${theme}`}>
+          Let's connect, build, and create something awesome together
+        </p>
 
         {/* social links ----------------------------------------------------*/}
         <div className={`social-links ${theme}`}>
