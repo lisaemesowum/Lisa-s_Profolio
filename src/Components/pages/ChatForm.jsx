@@ -19,24 +19,14 @@ const ChatForm = ({ chatHistory, setChatHistory, generateBotResponse }) => {
       { role: "user", text: userMessage },
     ];
 
-    // Update chat history with user's message
-    setChatHistory(updatedHistory);
+    // Update chat history with the user's message and a response placeholder.
+    setChatHistory([
+      ...updatedHistory,
+      { role: "model", text: "Lisa is Thinking......" },
+    ]);
 
-    // Add a "thinking..." placeholder for the bot's response
-    setTimeout(() => {
-      setChatHistory((history) => [
-        ...history,
-        { role: "model", text: "Lisa is Thinking......" },
-      ]);
-      // Generate bot response using the updated history
-      generateBotResponse([
-        ...chatHistory,
-        {
-          role: "user",
-          text: `Using the details provided above, please address this query: ${userMessage}`,
-        },
-      ]);
-    }, 500);
+    // Use the newly created history rather than the stale render snapshot.
+    generateBotResponse(updatedHistory);
   };
 
   return (

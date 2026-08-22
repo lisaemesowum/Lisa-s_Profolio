@@ -8,6 +8,7 @@ import { Lisasinfo } from "../../Lisasinfo";
 import { FaAngleDown } from "react-icons/fa";
 import ChatForm from "../pages/ChatForm";
 import ChatMessage from "../pages/ChatMessage";
+
 function Chatbot() {
   const chatBodyRef = useRef();
   const [chatHistory, setChatHistory] = useState([
@@ -47,12 +48,13 @@ function Chatbot() {
         requestOptions,
       );
       const data = await response.json();
-      if (!response.ok)
+      if (!response.ok) {
         throw new Error(
-          data.error.message ||
-            "Sorry, Lisa is a little busy right now. Please try again in a moment. 😊Something went wrong!",
+          data.error?.message ||
+            "Sorry, Lisa is a little busy right now. Please try again in a moment.",
         );
-      const apiResponseText = data.candidates[0].content.parts[0].text
+      }
+      const apiResponseText = data.candidates?.[0]?.content?.parts?.[0]?.text
         .replace(/\*\*(.*?)\*\*/g, "$1")
         .trim();
       if (!apiResponseText) {
@@ -76,12 +78,11 @@ function Chatbot() {
       behavior: "smooth",
     });
   }, [chatHistory]);
-
   return (
     <div className={`chat-container ${showChatbot ? "show-chatbot" : ""}`}>
       <button onClick={() => setChatbot((prev) => !prev)} id="chatbot-toggler">
         <span className="chat-rounded">
-          <AiTwotoneMessage />
+          <img src={LisaIcon} alt="Lisa Icon" width="50" height="50" />
         </span>
         <span className="chat-rounded">
           <IoCloseSharp />
