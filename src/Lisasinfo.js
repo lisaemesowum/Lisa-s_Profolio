@@ -180,7 +180,7 @@ export const Lisasinfo = {
 
   chatbot: {
     greeting:
-      "Hello! I'm Lisa's portfolio assistant. What would you like to know about Lisa?",
+      "Hello! I'm Lisa's portfolio assistant. What would you like to know about Me?",
 
     topics: [
       "About Lisa",
