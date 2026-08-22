@@ -65,7 +65,6 @@ export const Lisasinfo = {
         "Node.js",
         "Java Spring Boot",
       ],
-      
 
       mobile: ["Flutter", "Dart", "React Native"],
 

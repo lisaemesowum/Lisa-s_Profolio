@@ -1,19 +1,20 @@
 import React from "react";
 import LisaIcon from "../../assets/icon/Lisa-Icon.png";
 
-const ChatMessage = ({ chat }) => {
+const ChatMessage = ({ message }) => {
+  if (message?.hideInChat) {
+    return null;
+  }
   return (
-    !chat.hideInChat && (
-      <div
-        className={`chat-message ${chat.role === "model" ? "bot" : "user"}-message `}
-      >
-        {chat.role === "model" && (
-          <img src={LisaIcon} alt="Lisa Icon" width="50" height="50" />
-        )}
-        {/* from the chatForm text */}
-        <p className="chat-message-text">{chat.text}</p>
-      </div>
-    )
+    <div
+      className={`chat-message ${message?.role === "model" ? "bot" : "user"}-message`}
+    >
+      {message?.role === "model" && (
+        <img src={LisaIcon} alt="Lisa Icon" width="50" height="50" />
+      )}
+      {/* Renders the text content from your chat state update loops */}
+      <p className="chat-message-text">{message?.text}</p>
+    </div>
   );
 };
 
