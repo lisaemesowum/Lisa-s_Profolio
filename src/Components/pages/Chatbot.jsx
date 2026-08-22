@@ -4,13 +4,19 @@ import LisaIcon from "../../assets/icon/Lisa-Icon.png";
 import "../pages/styling/Chatbot.css";
 import { AiTwotoneMessage } from "react-icons/ai";
 import { IoCloseSharp } from "react-icons/io5";
-
+import { Lisasinfo } from "../../Lisasinfo";
 import { FaAngleDown } from "react-icons/fa";
 import ChatForm from "../pages/ChatForm";
 import ChatMessage from "../pages/ChatMessage";
 function Chatbot() {
   const chatBodyRef = useRef();
-  const [chatHistory, setChatHistory] = useState([]);
+  const [chatHistory, setChatHistory] = useState([
+    {
+      hideInChat: true,
+      role: "model",
+      text: Lisasinfo,
+    },
+  ]);
   const [showChatbot, setChatbot] = useState(false);
 
   const generateBotResponse = async (history) => {
@@ -72,7 +78,7 @@ function Chatbot() {
   }, [chatHistory]);
 
   return (
-    <div className={`chat-container ${showChatbot ? 'show-chatbot': ""}`}>
+    <div className={`chat-container ${showChatbot ? "show-chatbot" : ""}`}>
       <button onClick={() => setChatbot((prev) => !prev)} id="chatbot-toggler">
         <span className="chat-rounded">
           <AiTwotoneMessage />
@@ -94,7 +100,7 @@ function Chatbot() {
             <p>How can I help you today?</p>
           </div>
 
-          <button type="button">
+          <button onClick={() => setChatbot((prev) => !prev)} type="button">
             <span className="chat-rounded">
               <FaAngleDown />
             </span>
@@ -118,16 +124,6 @@ function Chatbot() {
           {chatHistory.map((chat, index) => (
             <ChatMessage key={index} chat={chat} />
           ))}
-
-          {/* Bot Response */}
-          {/* <div className="chat-message bot-message">
-            <img src={LisaIcon} alt="Lisa Icon" width="50" height="50" />
-
-            <p className="chat-message-text">
-              I create responsive websites, web apps, and beautiful user
-              experiences.
-            </p>
-          </div> */}
         </div>
 
         {/* Chat Footer */}

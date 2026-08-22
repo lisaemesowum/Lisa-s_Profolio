@@ -1,12 +1,8 @@
 .chat-container {
-  margin-top: 70px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  min-height: calc(100vh - 70px);
-  width: 100%;
-  padding: 20px;
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  z-index: 99999 !important;
 }
 #chatbot-toggler {
   position: fixed;
@@ -22,20 +18,23 @@
   background-color: green;
   align-items: center;
   justify-content: center;
+  transition: all 0.2s ease;
+  z-index: 100000 !important;
 }
 #chatbot-toggler span {
   position: absolute;
   color: gold;
 }
 .chat-popup {
+  z-index: 9999;
   position: fixed;
   opacity: 0;
   pointer-events: none;
-  bottom: 90px;
+  bottom: 100px;
   right: 35px;
   width: 100%;
-  max-width: 420px;
-  height: 650px;
+  max-width: 460px;
+  height: 520px;
   background-color: white;
   border-radius: 20px;
   position: relative;
@@ -43,9 +42,21 @@
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
   display: flex;
   flex-direction: column;
+  transform-origin: bottom;
+  transition: all 1s ease;
 }
-.chat-container  .show-chatbot .chat-popup{
-  opacity:1;
+.chat-container.show-chatbot #chatbot-toggler {
+  transform: rotate(90deg);
+}
+#chatbot-toggler span:last-child,
+.chat-container.show-chatbot #chatbot-toggler span:first-child {
+  opacity: 0;
+}
+.chat-container.show-chatbot #chatbot-toggler span:last-child {
+  opacity: 1;
+}
+.chat-container.show-chatbot .chat-popup {
+  opacity: 1;
   pointer-events: auto;
 }
 .chat-header {
@@ -276,13 +287,24 @@
   }
 
   .chat-popup {
-    height: 600px;
-
-    border-radius: 16px;
+    bottom: 0 !important;
+    right: 0 !important;
+    /* width: 100vw !important;
+    height: 100vh !important;
+    border-radius: 0 !important; 
+    max-width: 100% !important; */
+  }
+  #chatbot-toggler {
+    bottom: 20px;
+    right: 20px;
   }
 
   .chat-header {
-    padding: 15px;
+    padding: 20px 15px;
+    padding-top: max(20px, env(safe-area-inset-top));
+  }
+  .chat-body {
+    padding: 20px 15px;
   }
 
   .chat-herader-info .chat-text {
@@ -298,12 +320,12 @@
   }
 
   .chat-body .chat-message .chat-message-text {
-    max-width: 80%;
+    max-width: 85%;
 
     font-size: 0.85rem;
   }
 
   .chat-fotter {
-    padding: 12px 15px;
+    padding: 12px 15px calc(12px + env(safe-area-inset-bottom));
   }
 }

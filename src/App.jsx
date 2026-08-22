@@ -11,12 +11,7 @@ import Footer from "./Components/pages/Footer";
 // remove
 import Chatbot from "./Components/pages/Chatbot";
 // router
-import {
-  BrowserRouter as Router,
-  Routes,
-  Route,
-  BrowserRouter,
-} from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 function App() {
   // save it in local storage so that when you refresh the page it will still be in dark mode or light mode
   const currentTheme = localStorage.getItem("current_theme");
@@ -39,14 +34,14 @@ function App() {
           <Routes>
             <Route path="/" element={<Home theme={theme} />} />
             <Route path="/About" element={<About theme={theme} />} />
-            <Route path="/Experience" element={<Experience  theme={theme}/>} />
+            <Route path="/Experience" element={<Experience theme={theme} />} />
             <Route path="/Projects" element={<Projects theme={theme} />} />
-            <Route path="/Resume" element={<Resume  theme={theme}/>} />
+            <Route path="/Resume" element={<Resume theme={theme} />} />
             <Route path="/Contact" element={<Contact theme={theme} />} />
-            <Route path="/Footer" element={<Footer  theme={theme}/>} />
-            <Route path="/Chatbot" element={<Chatbot/>}/>
+            <Route path="/Footer" element={<Footer theme={theme} />} />
           </Routes>
           <Footer />
+          <Chatbot />
         </BrowserRouter>
       </div>
     </>
