@@ -8,6 +8,8 @@ import Projects from "./Components/pages/Projects";
 import Resume from "./Components/pages/Resume";
 import Contact from "./Components/pages/ContactUs";
 import Footer from "./Components/pages/Footer";
+// remove
+import Chatbot from "./Components/pages/Chatbot";
 // router
 import {
   BrowserRouter as Router,
@@ -42,6 +44,7 @@ function App() {
             <Route path="/Resume" element={<Resume  theme={theme}/>} />
             <Route path="/Contact" element={<Contact theme={theme} />} />
             <Route path="/Footer" element={<Footer  theme={theme}/>} />
+            <Route path="/Chatbot" element={<Chatbot/>}/>
           </Routes>
           <Footer />
         </BrowserRouter>
