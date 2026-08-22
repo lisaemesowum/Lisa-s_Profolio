@@ -258,7 +258,7 @@
 /* Show send button when text is entered */
 
 .chat-form .chat-message-input:valid ~ button {
-  display: flex;
+  display: flex !important;
 }
 
 /* Send hover */
@@ -276,6 +276,13 @@
 
   border-radius: 10px;
 }
+.chat-form .chat-message-input::-webkit-search-decoration,
+.chat-form .chat-message-input::-webkit-search-cancel-button,
+.chat-form .chat-message-input::-webkit-search-results-button,
+.chat-form .chat-message-input::-webkit-search-results-decoration {
+  display: none;
+  -webkit-appearance: none;
+}
 
 /* ==============================
    MOBILE
@@ -283,9 +290,11 @@
 
 @media (max-width: 500px) {
   .chat-container {
-    padding: 10px;
+    padding: 0px !important;
   }
-
+  .chat-container.show-chatbot #chatbot-toggler {
+    display: none !important;
+  }
   .chat-popup {
     bottom: 0 !important;
     right: 0 !important;
@@ -297,6 +306,8 @@
   #chatbot-toggler {
     bottom: 20px;
     right: 20px;
+    height: 55px;
+    width: 55px;
   }
 
   .chat-header {
