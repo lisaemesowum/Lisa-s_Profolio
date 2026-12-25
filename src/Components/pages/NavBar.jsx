@@ -25,13 +25,14 @@ function NavBar({ theme, setTheme }) {
     <header className="nav-bar">
       {/* logo ==========*/}
       {/* change to logo white : logo_white */}
-      <img
-        src={theme === "light" ? Logodark : LogoWhite}
+      <img   
+        src={theme === "light" ? LogoWhite : Logodark}
         alt="Logo"
         className="logo-img"
       />
       <nav ref={navRef}>
         {/* ------------------------- */}
+        {/* ------- icons--------------------------- */}
         <ul>
           <li>
             <NavLink to="/">Home</NavLink>
@@ -56,11 +57,13 @@ function NavBar({ theme, setTheme }) {
         <button onClick={toggleTheme} className="dark-mode-btn">
           {/* for dark mode and light mode icons */}
           {theme === "light" ? (
-            <MdDarkMode className="DarkMODE" />
-          ) : (
             <MdLightMode className="LightMODE" />
+          ) : (
+            <MdDarkMode className="DarkMODE" />
           )}
         </button>
+
+          
         {/* ------------- responsive ----------- */}
         <button onClick={showNavbar} className="nav-btn nav-close-btn">
           <FaTimes />

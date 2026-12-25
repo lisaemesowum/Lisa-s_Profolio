@@ -12,7 +12,7 @@
 body {
   margin: 0;
   padding: 0;
-  background-color: gold; /* Matches light mode default background */
+  background-color: #6B3F1F; /* Matches light mode default background */
   transition: background-color 0.6s ease;
   overflow-x: hidden;
 }
@@ -23,7 +23,7 @@ body.dark{
   width: 100vw;
   min-height: 100vh; 
   padding-top: 50px;  
-  background: gold;
+ background: linear-gradient(135deg, #0a0a0a 5%, #6B3F1F 100%);
   transition: 0.6s;
 }
 .App.dark{
