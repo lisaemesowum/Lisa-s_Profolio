@@ -21,6 +21,9 @@ function NavBar({ theme, setTheme }) {
   const showNavbar = () => {
     navRef.current.classList.toggle("responsive_nav");
   };
+  const closeNavbar = () => {
+    navRef.current.classList.remove("responsive_nav");
+  };
   return (
     <header className="nav-bar">
       {/* logo ==========*/}

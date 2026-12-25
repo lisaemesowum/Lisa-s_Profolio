@@ -58,7 +58,7 @@ nav ul li a {
 }
 nav a:hover {
   color: #F7C948;
-  
+
 }
 nav ul li a.active {
   color: gold;
@@ -104,8 +104,6 @@ color: gold;
 
 /* ============================================RESPONSIVE ===================================================================================== */
 @media only screen and (max-width: 1024px) {
-  /* Hamburger Button */
-  /* Show the hamburger button */
   .nav-bar > .nav-btn {
     display: block;
     z-index: 1001;
@@ -131,20 +129,14 @@ color: gold;
     position: fixed;
     top: 0;
     left: 0;
-
     width: 100%;
     height: 100vh;
-
-    display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-
     background: #fff;
-
     transform: translateY(-100%);
     transition: transform 0.5s ease;
-
     z-index: 1000;
   }
 
@@ -155,12 +147,12 @@ color: gold;
 
   /* Menu Items */
   nav ul {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 30px;
+     flex-direction: column;
+    gap: 28px;
     padding: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
   }
 
   /* Light Mode Text */
@@ -214,7 +206,6 @@ color: gold;
 @media screen and (max-width: 768px) {
   .nav-bar {
     padding: 0 20px;
-    border-radius: 20px;
     height: 70px;
   }
 
