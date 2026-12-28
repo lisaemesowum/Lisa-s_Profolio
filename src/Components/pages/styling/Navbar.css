@@ -4,14 +4,13 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background-color: #6B3F1F;
+  background-color: #6b3f1f;
   transition: 0.4s;
   position: fixed;
   top: 0;
-  left:0;
+  left: 0;
   z-index: 9999;
   /* margin-top: 5px; */
-  
 }
 
 .logo-img {
@@ -24,7 +23,7 @@ nav {
   align-items: center;
   justify-content: space-evenly;
   flex: 1;
-  width:100%;
+  width: 100%;
   padding: 20px 10px;
 }
 
@@ -35,9 +34,9 @@ nav ul {
   text-align: center;
   list-style: none;
   gap: 30px;
-  border: 2px solid #B87333;
+  border: 2px solid #b87333;
   border-radius: 50px;
-   box-shadow: 0 0px 10px #B87333;
+  box-shadow: 0 0px 10px #b87333;
 }
 ul li {
   display: inline-block;
@@ -57,8 +56,7 @@ nav ul li a {
   transition: 0.3s;
 }
 nav a:hover {
-  color: #F7C948;
-
+  color: #f7c948;
 }
 nav ul li a.active {
   color: gold;
@@ -86,29 +84,64 @@ nav ul li a.active {
   color: #000;
   display: none;
 }
+.nav-hirebtn {
+  border: none;
+  background-color: #dcc9a6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 14px 40px;
+  border-radius: 50px;
+  font-size: 16px;
+  gap: 10px;
+  font-weight: 700;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  transition: all 0.3s ease-in-out;
+  cursor: pointer;
+}
+.nav-hirebtn:hover {
+  background-color: #b87333;
+  color: azure;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(184, 115, 51, 0.4);
+}
 /* ======================= Dark mode = ============================== */
 .dark .nav-bar {
-  background: #000;
-  border: 1px solid gold;
+  background: #ffff;
+  /* border: 1px solid #6b3f1f; */
+  box-shadow: 0 0 10px #b87333;
 }
 .dark nav ul li a {
-  color: #fff;
+  color: #000;
 }
-
 .dark .nav-btn {
-  color: #fff;
-}
-.dark a.active{
-color: gold;
+  color: #6b3f1f;
 }
 
+.dark a.active {
+  color: gold;
+}
+
+.dark .nav-hirebtn {
+  /* background-color: #dcc9a6; */
+  background-color: #6b3f1f;
+  color: white;
+}
+.dark .nav-hirebtn:hover {
+  background-color: #dcc9a6;
+  color: #000;
+}
 /* ============================================RESPONSIVE ===================================================================================== */
+/* max-width: 1024px (Desktop-First) */
 @media only screen and (max-width: 1024px) {
   .nav-bar > .nav-btn {
     display: block;
     z-index: 1001;
+    padding: 10px;
   }
-
+  .nav-hirebtn {
+    display: none;
+  }
   /* Hide the close button initially */
   .nav-close-btn {
     display: none;
@@ -134,7 +167,7 @@ color: gold;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-   background-color: #6B3F1F;
+    background-color: #6b3f1f;
     transform: translateY(-100%);
     transition: transform 0.5s ease;
     z-index: 1000;
@@ -142,12 +175,12 @@ color: gold;
 
   /* Dark Mode Background */
   .dark nav {
-    background: #000;
+    background: #fff;
   }
 
   /* Menu Items */
   nav ul {
-     flex-direction: column;
+    flex-direction: column;
     gap: 28px;
     padding: 0;
     border: none;
@@ -157,13 +190,13 @@ color: gold;
 
   /* Light Mode Text */
   nav ul li a {
-    color:#fff ;
-    font-size: 1.5rem;
+    color: #fff;
+    font-size: 1.7rem;
   }
 
   /* Dark Mode Text */
   .dark nav ul li a {
-    color: #fff;
+    color: #000;
   }
 
   /* Open Menu */
@@ -197,16 +230,41 @@ color: gold;
   /* Dark Mode Icons */
   .dark .nav-btn,
   .dark .dark-mode-btn {
-    color: #fff;
+    color: #6b3f1f;
+  }
+}
+@media only screen and (max-width: 1100px) {
+  .nav-hirebtn {
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-size: 12px;
+    gap: 10px;
+  }
+  nav ul {
+    gap: 1px;
+  }
+}
+@media only screen and (max-width: 1200px) {
+  .nav-hirebtn {
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-size: 14px;
+    gap: 15px;
+  }
+  nav ul {
+    gap: 10px;
   }
 }
 
 /* ================= PHONES ================= */
-
+/* 3. Portrait phones & small tablets (0px to 768px) */
 @media screen and (max-width: 768px) {
   .nav-bar {
     padding: 0 20px;
     height: 70px;
+  }
+  .nav-hirebtn {
+    display: none;
   }
 
   .logo-img {
@@ -218,7 +276,7 @@ color: gold;
   }
 }
 /* ================= SMALL PHONES ================= */
-
+/* Extra tweaks just for portrait phones (0px to 480px) */
 @media screen and (max-width: 480px) {
   .logo-img {
     width: 110px;
@@ -234,5 +292,22 @@ color: gold;
 
   .nav-btn {
     font-size: 1.6rem;
+  }
+  .nav-hirebtn {
+    display: none;
+  }
+}
+
+/* smalles phones =------------------------------------------------- */
+@media screen and (max-width: 350px) {
+  nav ul {
+    padding-top: 10px;
+    gap: 10px;
+  }
+  nav ul li a {
+    font-size: 1rem;
+  }
+  .nav-btn {
+    font-size: 1.3rem;
   }
 }

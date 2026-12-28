@@ -1,5 +1,6 @@
 import React, { useRef } from "react";
 // === importing my router
+import { FaHandPointRight } from "react-icons/fa";
 import { NavLink } from "react-router-dom";
 import Logodark from "../../assets/images/Logodark (2).png";
 import LogoWhite from "../../assets/images/LogoWhite (2).png";
@@ -28,7 +29,7 @@ function NavBar({ theme, setTheme }) {
     <header className="nav-bar">
       {/* logo ==========*/}
       {/* change to logo white : logo_white */}
-      <img   
+      <img
         src={theme === "light" ? LogoWhite : Logodark}
         alt="Logo"
         className="logo-img"
@@ -66,10 +67,14 @@ function NavBar({ theme, setTheme }) {
           )}
         </button>
 
-          
         {/* ------------- responsive ----------- */}
         <button onClick={showNavbar} className="nav-btn nav-close-btn">
           <FaTimes />
+        </button>
+
+        {/* hire me button */}
+        <button className="nav-hirebtn">
+          Hire Me <FaHandPointRight />
         </button>
       </nav>
       <button className="nav-btn" onClick={showNavbar}>
