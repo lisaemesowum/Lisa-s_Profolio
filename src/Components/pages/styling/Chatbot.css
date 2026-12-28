@@ -15,11 +15,14 @@
   cursor: pointer;
   align-items: center;
   border-radius: 50%;
-  background-color: black;
+  background-color: white;
   align-items: center;
   justify-content: center;
   transition: all 0.2s ease;
   z-index: 100000 !important;
+}
+.dark #chatbot-toggler {
+  background-color: gold;
 }
 #chatbot-toggler span {
   position: absolute;
