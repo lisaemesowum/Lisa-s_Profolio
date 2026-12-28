@@ -6,37 +6,36 @@
   color: white;
   padding-top: 90px;
   padding-left: 10px;
-
 }
-.welcome-container{
+.welcome-container {
   width: 250px;
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 10px;
-  border: 2px solid #B87333;
+  border: 2px solid #b87333;
   border-radius: 50px;
-   box-shadow: 0 0px 10px #B87333;
-   padding: 4px 10px;
-   margin-bottom: 40px;
- }
- .welcome-container h1{
+  box-shadow: 0 0px 10px #b87333;
+  padding: 4px 10px;
+  margin-bottom: 40px;
+}
+.welcome-container h1 {
   font-size: 15px;
-  font-family:serif;
+  font-family: serif;
   font-weight: 200;
- }
+}
 
- /* --------container------------ */
+/* --------container------------ */
 .container {
   width: 100%;
- min-height: 500px;
- margin: 0 auto;
+  min-height: 500px;
+  margin: 0 auto;
   background-image: url(../../../assets/icon/lisaemesowuma.png);
-  background-size: auto 98% ;
-   /* background-size: auto 110%; */
+  background-size: auto 98%;
+  /* background-size: auto 110%; */
   background-position: right -20px top;
   /* background-position: right center; */
-  background-repeat: no-repeat; 
+  background-repeat: no-repeat;
 }
 
 .home-name {
@@ -50,215 +49,224 @@
 /* .home.light .home-name {
   color: #1a1a1a;
 } */
- .home-name-lisa{
-    margin-bottom: 25px;
+.home-name-lisa {
+  margin-bottom: 25px;
   font-size: clamp(2rem, 6vw, 4rem);
   font-family: "Philosopher", sans-serif;
   color: white;
   user-select: none;
- }
- .home-name-lisa span{
-  color: #F7C948;
+}
+.home-name-lisa span {
+  color: #f7c948;
   font-size: 50px;
- }
- .home-fullstack{
-    font-size: clamp(1rem, 2vw, 2rem);
-   font-family: "Philosopher", sans-serif;
+}
+.home-fullstack {
+  font-size: clamp(1rem, 2vw, 2rem);
+  font-family: "Philosopher", sans-serif;
   color: white;
   user-select: none;
   display: flex;
   align-items: center;
   gap: 5px;
   margin-bottom: 10px;
- }
- .icon-react{
-  color: #F7C948
- }
+}
+.icon-react {
+  color: #f7c948;
+}
 .home-paragraph {
   font-size: clamp(1rem, 2.5vw, 1.25rem);
- max-width: 550px;
+  max-width: 550px;
   width: 90%;
   line-height: 1.7;
 }
 /* ------------------ view work ------ */
-.buttons-container{
+.buttons-container {
   margin-top: 20px;
   display: flex;
   align-self: center;
   gap: 10px;
   margin-bottom: 20px;
 }
-.viewwork-container button{
-  border: none;
-  background-color: #DCC9A6;
+.viewwork-container button,
+.Buy-container button {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 14px 40px;
-  border-radius: 50px;
-  font-size: 14px;
-  gap: 10px;
-    font-weight: 700;
-  font-family:Verdana, Geneva, Tahoma, sans-serif;
-  transition: all 0.3s ease-in-out;
-  cursor: pointer;
-}
-.viewwork-container button:hover{
-  background-color: #B87333;
-  color: azure;
-    transform: translateY(-3px);
-  box-shadow: 0 5px 15px rgba(184, 115, 51, 0.4);
-}
-.Buy-container button{
- border: none;
-  background-color:transparent;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 14px 20px;
   border-radius: 50px;
   font-size: 14px;
   gap: 10px;
   font-weight: 700;
-  color: white;
-  border: 2px solid #DCC9A6 ;
-  font-family:Verdana, Geneva, Tahoma, sans-serif;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
   transition: all 0.3s ease-in-out;
   cursor: pointer;
+  white-space: nowrap; /* Prevents text from breaking into 2 lines */
 }
-.Buy-container button:hover{
-  background-color: #B87333;
+.viewwork-container button {
+  border: 2px solid #dcc9a6; /* Matches Buy button's 2px border so heights are identical! */
+  background-color: #dcc9a6;
+  color: #1a1a1a;
+  padding: 14px 36px;
+}
+.viewwork-container button:hover {
+  background-color: #b87333;
   color: azure;
-    transform: translateY(-3px);
-  box-shadow: 0 5px 15px rgba(184, 115, 51, 0.4);
-}
-/* ======================================== */
-/* .home.light .home-paragraph {
-  color: #2d2d2d;
-}
-/* .cv-area {
-  position: relative;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin: 10px 0;
-}
-.download-btn {
-  display: inline-block;
-  background-color: gold;
-  color: #111;
-  font-family: "Philosopher", sans-serif;
-  font-weight: 700;
-  text-decoration: none;
-  text-align: center;
-
-  padding: clamp(10px, 2vw, 14px) clamp(24px, 4vw, 36px);
-  font-size: clamp(0.9rem, 2.5vw, 1.1rem);
-
-  border-radius: 50px;
-  margin: 0;
-
-  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2);
-  transition: all 0.3s ease;
-  cursor: pointer;
-}
-
-.download-btn:hover {
-  background-color: #fff;
   transform: translateY(-3px);
-  box-shadow: 0 6px 20px rgba(255, 255, 255, 0.3);
+  box-shadow: 0 5px 15px rgba(184, 115, 51, 0.4);
 }
-
-.download-btn:active {
-  transform: translateY(-1px);
-}
-.home_container.light {
-  background-color: black;
-}
-
-.home-skills-container {
-  width: 100%;
-  padding: 20px 40px;
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  overflow: hidden;
-}
-.home-skills-text {
-  margin-bottom: 30px;
-  font-size: clamp(1.2rem, 4vw, 2rem);
+.Buy-container button {
+  background-color: transparent;
+  padding: 14px 24px;
   color: white;
-  border-bottom: 2px solid gold;
-  padding-bottom: 5px;
-  display: inline-block;
-  font-weight: 900;
+  border: 2px solid #dcc9a6;
 }
-.home-skills-text.light{
-   color: black;
-  border-bottom: 2px solid white;
+.Buy-container button:hover {
+  background-color: #b87333;
+  color: azure;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(184, 115, 51, 0.4);
 }
-
-.ticker-wrapper {
-  width: 100%;
-  overflow: hidden;
+/* ------------------------ dark mode -=------------------------------------------ */
+.dark .welcome-container h1 {
+  color: #fff;
 }
-.ticker-wrapper.light{
-  background-color: black;
-  padding: 20px;
-  border-radius: 20px;
+.dark .welcome-container {
+  background-color: #b87333;
 }
-
-.home-skills-loop {
-  display: flex;
-  align-items: center;
-  gap: 100px;
-  width: max-content;
-  flex-shrink: 0;
-  margin: auto;
-  animation: scrollTicker 20s linear infinite;
+.dark .home-name {
+  color: #1a1a1a;
 }
-
-.home-skill-card {
-  width: 90px;
-  height: 90px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+.dark .home-name-lisa {
+  color: #1a1a1a;
 }
-
-.home-skill-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+.dark .home-fullstack {
+  color: #1a1a1a;
 }
-
-@keyframes scrollTicker {
-  from {
-    transform: translateX(0);
+.dark .home-paragraph {
+  color: #b87333;
+}
+.dark .Buy-container button {
+  color: #1a1a1a;
+}
+.dark .Buy-container button:hover {
+  color: #fff;
+}
+/* ---------==---------------------------- RESPONSIVE ----------------------------------------------------------------------- */
+@media only screen and (max-width: 1024px) {
+  .welcome-container h1 {
+    font-size: 17px;
+    font-family: serif;
+    font-weight: 200;
+  }
+  .container {
+    min-height: 460px;
+    background-size: auto 450px;
+    background-position: right -12px bottom 0;
   }
 
-  to {
-    transform: translateX(-50%);
+  .home-name-lisa,
+  .home-name-lisa span {
+    font-size: 49px;
+  }
+  .home-paragraph {
+    font-size: 24px;
   }
 }
 
-.home-skills-container:hover .home-skills-loop {
-  animation-play-state: paused;
+@media screen and (max-width: 768px) {
+  .home {
+    padding-top: 50px;
+  }
+  .welcome-container {
+    width: 240px;
+  }
+  .welcome-container h1 {
+    font-size: 14px;
+  }
+  .container {
+    min-height: 540px;
+    background-size: auto 320px;
+    background-position: right -10px bottom 0;
+    padding-bottom: 180px;
+  }
+  .buttons-container {
+    width: 100%;
+  }
+
+  .viewwork-container button,
+  .Buy-container button {
+    padding: 13px 26px;
+    font-size: 13px;
+  }
 }
-
-@media (max-width: 600px) {
-  .home-skills-container {
-    padding: 20px 15px; 
+@media screen and (max-width: 480px) {
+  .home {
+    margin: 10px;
   }
-  .home-skills-loop {
-    gap: 20px;
-    animation-duration: 12s;
+  .home-name-lisa {
+    font-size: 40px;
+    margin-bottom: 5px;
+  }
+  .home-name-lisa span {
+    color: #f7c948;
+    font-size: 40px;
+  }
+  .home-name {
+    margin-bottom: 0px;
+  }
+  .home-fullstack {
+    margin-top: 20px;
+  }
+  /* .container {
+    background-position: right -10px bottom -30px;
+    background-size: auto 40%;
+    min-height: 620px;
+  } */
+  .container {
+    min-height: 460px;
+    background-size: auto 250px;
+    background-position: left -11px bottom -10px;
+  }
+  .buttons-container {
+    flex-direction: column; /* Stacks the 2 buttons cleanly on phones */
+    width: 100%;
+    gap: 12px;
+    margin-top: 5px;
+  }
+  .viewwork-container,
+  .Buy-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
   }
 
-  .home-skill-card {
-    width: 50px;
-    height: 50px;
-  } 
- }   */
+  .viewwork-container button,
+  .Buy-container button {
+    width: 100%;
+    max-width: 300px;
+    padding: 13px 20px;
+    font-size: 13px;
+  }
+}
+@media screen and (max-width: 350px) {
+  .home {
+    margin: 8px;
+  }
+
+  .home-name-lisa,
+  .home-name-lisa span {
+    font-size: 32px; /* Prevents name from overflowing 320px width */
+  }
+  .container {
+    background-size: auto 200px; /* Smaller image so 320px screen stays neat */
+    background-position: center bottom 0;
+    min-height: 560px;
+    padding-bottom: 200px;
+  }
+
+  .viewwork-container button,
+  .Buy-container button {
+    max-width: 100%;
+    padding: 11px 14px;
+    font-size: 12px;
+  }
+}

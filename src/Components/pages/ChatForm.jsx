@@ -50,7 +50,7 @@
 
 import React, { useRef } from "react";
 import { FiSend } from "react-icons/fi";
-import { Lisasinfo } from "../../Lisasinfo"; // 💡 Added: Import your info object directly
+import { Lisasinfo } from "../../Lisasinfo";
 
 const ChatForm = ({ chatHistory, setChatHistory, generateBotResponse }) => {
   const inputRef = useRef();
