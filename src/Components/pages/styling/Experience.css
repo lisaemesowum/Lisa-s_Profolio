@@ -73,7 +73,7 @@
   align-items: stretch;
 }
 .experience-card {
-  background-color: #ffffff;
+  background: linear-gradient(135deg, #302014, #120c08);
   border: 2px solid gold;
   border-radius: 19px;
   padding: 24px;
@@ -94,17 +94,19 @@
 .experience-card h1 {
   margin-top: 0;
   margin-bottom: 12px;
-  color: #333333;
+  color: gold;
   font-size: clamp(1.4rem, 4vw + 0.5rem, 1.6rem);
 }
 
 .experience-card p {
   font-size: 18px;
   line-height: 1.6;
-  color: #555555;
+  color: #ffffffe1;
   margin-bottom: 12px;
 }
-
+.dark .experience-card p {
+  color: white;
+}
 /* Vlog button layout */
 .experience-link {
   display: inline-flex;
