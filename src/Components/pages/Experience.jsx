@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import "../pages/styling/Experience.css";
-import { PiHandTap } from "react-icons/pi";
-
+import { IoLogoYoutube } from "react-icons/io";
 function BlogCard({ item, theme }) {
   const [isMore, setIsMore] = useState(false);
   const hiddencontent =
@@ -156,7 +155,7 @@ function Experience({ theme }) {
           >
             {" "}
             KingLisa10
-            <PiHandTap className={`experiance-tap ${theme}`} />
+            <IoLogoYoutube className={`experiance-tap ${theme}`} />
           </a>
         </h3>
       </div>

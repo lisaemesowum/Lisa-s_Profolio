@@ -1,11 +1,10 @@
 .Experience-container {
   width: 100%;
-  /* margin-top: 70px; */
   min-height: 100vh;
   display: flex;
   overflow: hidden;
   flex-direction: column;
-  padding: min(5em, 8%);
+  padding: 60px 5%;
 }
 .experience-content {
   display: flex;
@@ -13,22 +12,20 @@
   align-items: center;
   flex-direction: column;
   width: 100%;
-  padding: 40px 20px;
+  padding: 24px 16px;
 }
-.experience-content.light h2 {
-  color: white;
-}
+.experience-content.light h2,
 .experience-content h2 {
-  font-size: clamp(24px, 5vw, 40px);
+  font-size: clamp(26px, 5vw, 40px);
   font-weight: 700;
-  margin: 0;
-  margin-bottom: 20px;
+  margin: 0 0 16px;
   text-align: center;
   color: gold;
 }
-.experience-content p {
-  font-size: 19px;
-  margin-bottom: 10px;
+.experience-content p,
+.experience-content.dark p {
+  font-size: 18px;
+  margin: 0 0 10px;
   font-style: italic;
   text-align: center;
   line-height: 1.6;
@@ -36,31 +33,27 @@
   max-width: 800px;
   color: white;
 }
-.experience-content.dark p {
+/* .experience-content p {
   color: white;
-}
-.experience-content p {
-  color: black;
-}
+} */
 .youtubeText {
   text-align: center;
-  font-size: clamp(18px, 3vw, 24px);
-  margin-top: 15px;
+  font-size: clamp(16px, 3vw, 22px);
+  margin-top: 12px;
   font-style: italic;
   font-weight: 300;
   color: white;
 }
-.youtubeText a {
+.youtubeText a,
+.youtubeText.light a {
   color: gold;
-  text-decoration: solid;
+  text-decoration: underline;
   font-style: italic;
 }
-.youtubeText.light a {
-  color: black;
-}
 .experiance-tap {
+  display: inline-block;
   transform: rotate(-90deg);
-  margin-left: 10px;
+  margin-left: 8px;
 }
 .experience-grid-container {
   display: grid;
@@ -70,12 +63,12 @@
   width: 100%;
   margin: 0 auto;
   max-width: 1200px;
-  align-items: start;
+  align-items: stretch;
 }
 .experience-card {
   background-color: #ffffff;
   border: 2px solid gold;
-  border-radius: 12px;
+  border-radius: 19px;
   padding: 24px;
   display: flex;
   flex-direction: column;
@@ -107,10 +100,11 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-top: auto;
-  color: red;
+  color: #d90429;
   text-decoration: none;
-  font-weight: 600;
+  font-weight: 700;
+  font-size: 0.95rem;
+  min-height: 40px;
 }
 
 .experience-action {
@@ -118,18 +112,24 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
   padding-top: 16px;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
 }
 .experience-readmore {
   background: none;
   border: none;
   color: goldenrod;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.95rem;
   cursor: pointer;
-  padding: 0;
+  padding: 8px 0;
   text-decoration: underline;
   transition: color 0.2s ease;
+}
+experience-card.dark .experience-readmore {
+  color: #1a1a1a;
 }
 .experience-readmore:hover {
   color: rgb(165, 143, 22);
@@ -145,5 +145,152 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+/* ------------------------------------ responsive ------------------------- */
+@media only screen and (max-width: 1200px) {
+  .Experience-container {
+    min-height: auto;
+    padding: 40px 24px;
+  }
+
+  .experience-grid-container {
+    grid-template-columns: repeat(2, 1fr); /* Keeps 2 clean columns at 1067px */
+    gap: 20px;
+    padding: 12px;
+  }
+}
+
+/* =========================================================
+   3. TABLETS (769px – 1024px)
+   Covers: 884x1104, 849x549, 816x616
+   ========================================================= */
+@media only screen and (max-width: 1024px) {
+  .Experience-container {
+    padding: 36px 20px;
+  }
+
+  .experience-grid-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    padding: 10px;
+  }
+
+  .experience-card {
+    padding: 20px;
+  }
+}
+
+/* =========================================================
+   4. SMALL TABLETS & LARGE PHONES (481px – 768px)
+   ========================================================= */
+@media screen and (max-width: 768px) {
+  .Experience-container {
+    padding: 30px 14px;
+  }
+
+  .experience-content {
+    padding: 16px 8px;
+  }
+
+  .experience-content p,
+  .experience-content.dark p {
+    font-size: 16px;
+  }
+
+  .experience-grid-container {
+    grid-template-columns: 1fr; /* Clean single-column cards */
+    gap: 16px;
+    padding: 8px 0;
+  }
+}
+
+/* =========================================================
+   5. PORTRAIT PHONES (351px – 480px)
+   Covers: 360x800, 380x800, 390x844, 412x915, 430x932
+   ========================================================= */
+@media screen and (max-width: 480px) {
+  .Experience-container {
+    padding: 24px 12px; /* Eliminates bulky outer margins on phones */
+  }
+
+  .experience-content {
+    padding: 12px 4px;
+  }
+
+  .experience-content h2,
+  .experience-content.light h2 {
+    font-size: 26px;
+    margin-bottom: 12px;
+  }
+
+  .experience-content p,
+  .experience-content.dark p {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .youtubeText {
+    font-size: 15px;
+  }
+
+  .experience-grid-container {
+    padding: 6px 0; /* Removes double-padding squeeze */
+    gap: 14px;
+  }
+
+  .experience-card {
+    padding: 18px 16px; /* Sleek, proportional card padding for phones */
+    border-radius: 14px;
+  }
+
+  .experience-card h1 {
+    font-size: 1.25rem;
+    margin-bottom: 8px;
+  }
+
+  .experience-card p {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  .experience-action {
+    padding-top: 12px;
+    gap: 10px;
+  }
+
+  .experience-link,
+  .experience-readmore {
+    font-size: 0.9rem;
+  }
+}
+
+/* =========================================================
+   6. EXTRA-SMALL PHONES (0px – 350px)
+   Covers: 320x568 (iPhone SE)
+   ========================================================= */
+@media screen and (max-width: 350px) {
+  .Experience-container {
+    padding: 20px 8px;
+  }
+
+  .experience-card {
+    padding: 14px 12px;
+    border-radius: 12px;
+  }
+
+  .experience-card h1 {
+    font-size: 1.15rem;
+  }
+
+  .experience-card p {
+    font-size: 14px;
+  }
+
+  .experience-action {
+    flex-direction: column; /* Stacks Vlog link & Read More cleanly on 320px */
+    align-items: flex-start;
+    gap: 6px;
   }
 }
