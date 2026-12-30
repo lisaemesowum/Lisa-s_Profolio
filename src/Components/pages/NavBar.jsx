@@ -13,10 +13,6 @@ import { FaBars, FaTimes } from "react-icons/fa";
 import { MdDarkMode, MdLightMode } from "react-icons/md";
 
 function NavBar({ theme, setTheme }) {
-  // when you click the button it will change the theme from light to dark and vice versa
-  const toggleTheme = () => {
-    theme === "light" ? setTheme("dark") : setTheme("light");
-  };
   //
   const navRef = useRef();
   const showNavbar = () => {
@@ -24,6 +20,11 @@ function NavBar({ theme, setTheme }) {
   };
   const closeNavbar = () => {
     navRef.current.classList.remove("responsive_nav");
+  };
+  // when you click the button it will change the theme from light to dark and vice versa
+  const toggleTheme = () => {
+    theme === "light" ? setTheme("dark") : setTheme("light");
+    closeNavbar();
   };
   return (
     <header className="nav-bar">
@@ -39,22 +40,34 @@ function NavBar({ theme, setTheme }) {
         {/* ------- icons--------------------------- */}
         <ul>
           <li>
-            <NavLink to="/">Home</NavLink>
+            <NavLink to="/" onClick={closeNavbar}>
+              Home
+            </NavLink>
           </li>
           <li>
-            <NavLink to="/About">About</NavLink>
+            <NavLink to="/About" onClick={closeNavbar}>
+              About
+            </NavLink>
           </li>
           <li>
-            <NavLink to="/Experience">Experience</NavLink>
+            <NavLink to="/Experience" onClick={closeNavbar}>
+              Experience
+            </NavLink>
           </li>
           <li>
-            <NavLink to="/Projects">Projects</NavLink>
+            <NavLink to="/Projects" onClick={closeNavbar}>
+              Projects
+            </NavLink>
           </li>
           <li>
-            <NavLink to="/Resume">Resume</NavLink>
+            <NavLink to="/Resume" onClick={closeNavbar}>
+              Resume
+            </NavLink>
           </li>
           <li>
-            <NavLink to="/Contact">Contact</NavLink>
+            <NavLink to="/Contact" onClick={closeNavbar}>
+              Contact
+            </NavLink>
           </li>
         </ul>
         {/* dark mode amd light mode */}
@@ -68,12 +81,12 @@ function NavBar({ theme, setTheme }) {
         </button>
 
         {/* ------------- responsive ----------- */}
-        <button onClick={showNavbar} className="nav-btn nav-close-btn">
+        <button onClick={closeNavbar} className="nav-btn nav-close-btn">
           <FaTimes />
         </button>
 
         {/* hire me button */}
-        <button className="nav-hirebtn">
+        <button className="nav-hirebtn" onClick={closeNavbar}>
           Hire Me <FaHandPointRight />
         </button>
       </nav>
