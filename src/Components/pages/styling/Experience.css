@@ -24,7 +24,7 @@
 }
 .experience-content p,
 .experience-content.dark p {
-  font-size: 18px;
+  font-size: 19px;
   margin: 0 0 10px;
   font-style: italic;
   text-align: center;
@@ -128,7 +128,7 @@
   text-decoration: underline;
   transition: color 0.2s ease;
 }
-experience-card.dark .experience-readmore {
+.experience-card.dark .experience-readmore {
   color: #1a1a1a;
 }
 .experience-readmore:hover {
@@ -149,23 +149,32 @@ experience-card.dark .experience-readmore {
 }
 
 /* ------------------------------------ responsive ------------------------- */
-@media only screen and (max-width: 1200px) {
-  .Experience-container {
-    min-height: auto;
-    padding: 40px 24px;
-  }
-
-  .experience-grid-container {
-    grid-template-columns: repeat(2, 1fr); /* Keeps 2 clean columns at 1067px */
-    gap: 20px;
-    padding: 12px;
-  }
-}
-
 /* =========================================================
    3. TABLETS (769px – 1024px)
    Covers: 884x1104, 849x549, 816x616
    ========================================================= */
+@media only screen and (max-width: 1200px) {
+  .Experience-container {
+    min-height: auto;
+    padding: 48px 32px;
+  }
+  .experience-content {
+    padding: 20px 16px;
+  }
+
+  .experience-grid-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    padding: 16px;
+    max-width: 1120px;
+  }
+  .experience-card p {
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+    font-family: Arial, Helvetica, sans-serif;
+  }
+}
+
 @media only screen and (max-width: 1024px) {
   .Experience-container {
     padding: 36px 20px;
@@ -179,6 +188,11 @@ experience-card.dark .experience-readmore {
 
   .experience-card {
     padding: 20px;
+  }
+  .experience-content p,
+  .experience-content.dark p {
+    font-size: 22px;
+    font-family: Arial, Helvetica, sans-serif;
   }
 }
 
@@ -196,11 +210,11 @@ experience-card.dark .experience-readmore {
 
   .experience-content p,
   .experience-content.dark p {
-    font-size: 16px;
+    font-size: 17px;
   }
 
   .experience-grid-container {
-    grid-template-columns: 1fr; /* Clean single-column cards */
+    grid-template-columns: 1fr;
     gap: 16px;
     padding: 8px 0;
   }
@@ -212,7 +226,7 @@ experience-card.dark .experience-readmore {
    ========================================================= */
 @media screen and (max-width: 480px) {
   .Experience-container {
-    padding: 24px 12px; /* Eliminates bulky outer margins on phones */
+    padding: 29px 10px;
   }
 
   .experience-content {
@@ -221,7 +235,7 @@ experience-card.dark .experience-readmore {
 
   .experience-content h2,
   .experience-content.light h2 {
-    font-size: 26px;
+    font-size: 22px;
     margin-bottom: 12px;
   }
 
@@ -229,6 +243,7 @@ experience-card.dark .experience-readmore {
   .experience-content.dark p {
     font-size: 15px;
     line-height: 1.55;
+    font-family: Arial, Helvetica, sans-serif;
   }
 
   .youtubeText {
@@ -236,12 +251,12 @@ experience-card.dark .experience-readmore {
   }
 
   .experience-grid-container {
-    padding: 6px 0; /* Removes double-padding squeeze */
+    padding: 6px 0;
     gap: 14px;
   }
 
   .experience-card {
-    padding: 18px 16px; /* Sleek, proportional card padding for phones */
+    padding: 18px 16px;
     border-radius: 14px;
   }
 
@@ -253,6 +268,7 @@ experience-card.dark .experience-readmore {
   .experience-card p {
     font-size: 15px;
     line-height: 1.55;
+    font-family: Arial, Helvetica, sans-serif;
   }
 
   .experience-action {
@@ -266,30 +282,35 @@ experience-card.dark .experience-readmore {
   }
 }
 
-/* =========================================================
-   6. EXTRA-SMALL PHONES (0px – 350px)
-   Covers: 320x568 (iPhone SE)
-   ========================================================= */
 @media screen and (max-width: 350px) {
   .Experience-container {
     padding: 20px 8px;
   }
-
+  .experience-content h2,
+  .experience-content.light h2 {
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
   .experience-card {
     padding: 14px 12px;
     border-radius: 12px;
   }
 
   .experience-card h1 {
-    font-size: 1.15rem;
+    font-size: 1.1rem;
   }
 
   .experience-card p {
     font-size: 14px;
   }
+  .experience-content p,
+  .experience-content.dark p {
+    /* font-size: 14px; */
+    line-height: 1.55;
+    font-family: Arial, Helvetica, sans-serif;
+  }
 
   .experience-action {
-    flex-direction: column; /* Stacks Vlog link & Read More cleanly on 320px */
     align-items: flex-start;
     gap: 6px;
   }
