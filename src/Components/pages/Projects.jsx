@@ -1,27 +1,28 @@
 import React, { useState } from "react";
 import "../pages/styling/Projects.css";
-import Slick from "../../assets/images/slick.png"
-import Todo from "../../assets/images/TodoList.png"
-import Console from "../../assets/images/consolecalculator.png"
-import springboot from "../../assets/images/springboot.png"
-import villa from "../../assets/images/villa.png"
-import jobhive from "../../assets/images/jobhive.png"
-import naijamed from "../../assets/images/naijamed.jpeg"
-import flutter from "../../assets/images/flutter.png"
-import django from "../../assets/images/django.png"
-
-
+import Slick from "../../assets/images/slick.png";
+import Todo from "../../assets/images/TodoList.png";
+import Console from "../../assets/images/consolecalculator.png";
+import springboot from "../../assets/images/springboot.png";
+import villa from "../../assets/images/villa.png";
+import jobhive from "../../assets/images/jobhive.png";
+import naijamed from "../../assets/images/naijamed.jpeg";
+import flutter from "../../assets/images/flutter.png";
+import django from "../../assets/images/django.png";
+import phoneStore from "../../assets/images/phoneStore.png";
+import grid from "../../assets/images/grid.png";
+import PremiumReserve from "../../assets/images/PremiumReserve.png";
 export default function Projects({ theme }) {
   const [view, setView] = useState("old");
 
   const oldItems = [
     {
       id: 1,
-      name: "Slick Clone",
+      name: "Flex practise",
       frameWork: "HTML AND CSS",
-      link: "slick-clone.vercel.app",
+      link: "https://practise-js-ql13.vercel.app/",
       date: "May 21, 2025",
-      image: Slick,
+      image: grid,
     },
     {
       id: 2,
@@ -63,6 +64,14 @@ export default function Projects({ theme }) {
       date: "Dec 15, 2025",
       image: jobhive,
     },
+    {
+      id: 7,
+      name: "PremiumReserve",
+      framework: "Springboot and Reactjs",
+      link: "https://premium-reserve.vercel.app/",
+      date: "Dec 29,2025",
+      image: PremiumReserve,
+    },
   ];
   // ------------------- new -   -----------------
   const NewItem = [
@@ -89,6 +98,14 @@ export default function Projects({ theme }) {
       link: "https://github.com/lisaemesowum/Event-Booking-Api",
       date: "Aug 10, 2026",
       image: django,
+    },
+    {
+      id: 4,
+      name: "PhoneStore",
+      frameWork: "Reactjs",
+      link: "https://phonevendor.vercel.app/",
+      date: "december 20, 2026",
+      image: phoneStore,
     },
   ];
   const projects = view === "old" ? oldItems : NewItem;

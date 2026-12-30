@@ -3,182 +3,262 @@
   margin-top: 70px;
   min-height: calc(100vh - 70px);
   display: flex;
-  overflow: hidden;
   justify-content: center;
+  align-items: center;
   overflow: hidden;
 }
+
 .contactus-content {
   color: white;
   padding: 40px 24px;
   max-width: 1200px;
   display: flex;
+  flex-direction: row;
+  align-items: center;
   width: 100%;
-  flex-direction: column;
   gap: 40px;
   font-weight: 500;
 }
+.dark .contactus-content {
+  color: black;
+}
+
 .contactus-content.light {
   color: black;
 }
+
 .contactus-left {
-  width: 100%;
+  width: 50%;
   padding: 0 20px;
 }
+
 .contactus-left h1 {
+  margin-top: 0;
   margin-bottom: 30px;
   font-weight: 900;
-  font-size: clamp(28px, 6vw, 40px);
+  font-size: clamp(28px, 5vw, 42px);
+  line-height: 1.2;
 }
+
 .contactus-left.light h1 {
+  color: white;
+}
+.dark .contactus-left.light h1 {
   color: black;
 }
+
 .contactus-left p {
-  margin-bottom: 50px;
-  font-size: clamp(1rem, 2.5vw, 1.15rem);
+  margin-bottom: 40px;
+  font-size: clamp(1rem, 2.2vw, 1.15rem);
   font-style: italic;
-  letter-spacing: 1px;
+  letter-spacing: 0.5px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.877);
 }
+.dark .contactus-left p {
+  color: #1a1a1a;
+}
+
 .contactus-left strong {
   color: gold;
 }
+
 .contactus-left.light strong {
-  color: white;
+  color: gold;
 }
+
 .contactus-email {
   display: flex;
-  gap: 10px;
+  align-items: center;
+  gap: 12px;
   justify-content: flex-start;
-  margin-bottom: 40px;
+  margin-bottom: 36px;
   width: fit-content;
+  max-width: 100%;
+  transition: transform 0.2s ease;
 }
+
 .contactus-email.light a {
   color: white;
+}
+.dark .contactus-email.light a {
+  color: #1a1a1a;
 }
 .contactus-email:hover {
   transform: translateX(3px);
 }
+
 .contactus-email a {
   color: gold;
-  word-break: break-all;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  font-size: 1rem;
+}
+.dark .contactus-email a {
+  color: #6b3f1f;
+  font-weight: 700;
+}
+.dark .contactus-email-icon {
+  color: #6b3f1f;
 }
 .contactus-email-icon {
   color: gold;
   font-size: 25px;
   flex-shrink: 0;
 }
+
 .contactus-email-icon.light {
   color: white;
 }
+
 .contactus-social {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-start;
   align-items: center;
-  gap: 24px;
+  gap: 18px;
 }
+
 .contactus-social a {
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
   color: gold;
-  border-radius: 4px;
+  border-radius: 8px;
   font-size: 25px;
-  transition: 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
+.dark .contactus-social a {
+  color: #6b3f1f;
+}
+
 .contactus-social.light a {
   color: white;
 }
+
 .contactus-social a:hover {
   background: white;
   color: #111;
   transform: translateY(-3px);
 }
 
-/* --------------------------------------------------------------------------------- */
+/* Right Side Form */
 .contactus-right {
-  width: 100%;
-  padding: 0px 20px;
+  width: 50%;
+  padding: 0 20px;
+  display: flex;
   flex-direction: column;
   justify-content: center;
   position: relative;
 }
-.contactus-right.light{
-    background-color: #111;
-    border-radius: 40px;
-      padding: 20px 20px;
+
+.contactus-right.light {
+  background-color: #fff;
+  border-radius: 32px;
+  padding: 28px 24px;
+}
+.dark .contactus-right.light {
+  background-color: #111;
 }
 .contactus-right form {
   display: flex;
   flex-direction: column;
   width: 100%;
   max-width: 500px;
-  margin: 0;
+  margin: 0 auto 0 0;
 }
+
 .contactus-right label {
   font-size: 14px;
   font-weight: 600;
   margin-bottom: 8px;
-  color: gold;
+  color: black;
+  font-family: Arial, Helvetica, sans-serif;
 }
+
 .contactus-right input,
 .contactus-right textarea {
   width: 100%;
   padding: 14px 16px;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
   border: 1px solid #e0e0e0;
   border-radius: 8px;
-  font-size: 15px;
-  background-color: #ffffff;
+  font-size: 16px;
+  color: #fff;
+  background-color: #6b3f1f;
   outline: none;
-  transition: all 0.3s ease;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
+/* .dark .contactus-right input,
+.contactus-right textarea {
+  background-color: black;
+  color: white;
+} */
 .contactus-right textarea {
   min-height: 150px;
   resize: vertical;
 }
+
 .contactus-right input:focus,
 .contactus-right textarea:focus {
   border-color: gold;
-  box-shadow: 0 0 0 3px rgba(100, 108, 255, 0.15);
+  box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.25);
 }
+
 .contactus-right button[type="submit"] {
   width: 100%;
+  min-height: 48px;
   padding: 14px;
   background-color: gold;
-  color: #ffffff;
+  color: #1a1a1a;
   border: none;
   border-radius: 8px;
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   transition:
     background-color 0.2s ease,
-    transform 0.1s ease;
+    transform 0.1s ease,
+    color 0.2s ease;
 }
+
 .contactus-right button[type="submit"]:hover {
   background-color: rgb(105, 96, 43);
+  color: #ffffff;
 }
 
 .contactus-right button[type="submit"]:active {
-  transform: scale(0.98); /* Subtle button push effect */
+  transform: scale(0.98);
 }
 
-/* Floating Notification Message Card */
+/* Floating Notification Message Card (Fixed centering bug!) */
 .popup-message {
   position: fixed;
   top: 90px;
   left: 50%;
-  transform: translateX(-50%, -50%);
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100vw - 32px);
   background-color: gold;
-  color: #ffffff;
-  padding: 12px 24px;
+  color: #1a1a1a;
+  padding: 12px 22px;
   border-radius: 30px;
   font-size: 14px;
-  font-weight: 500;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   z-index: 9999;
-  white-space: nowrap;
   animation: fadeInDown 0.3s ease forwards;
 }
+
 @keyframes fadeInDown {
   from {
     opacity: 0;
@@ -190,36 +270,205 @@
   }
 }
 
-/* ---------------------- responsve -------------------------------------- */
-@media (min-width: 768px) {
+/* =========================================================
+   2. COMPACT DESKTOPS & LAPTOPS (1101px – 1200px)
+   ========================================================= */
+@media only screen and (max-width: 1200px) {
   .contactus-content {
-    flex-direction: row;
-    gap: 40px;
-    align-items: center;
+    padding: 36px 20px;
+    gap: 28px;
+  }
+}
+
+/* =========================================================
+   3. NARROW LAPTOPS & SHORT WINDOWS (1025px – 1100px)
+   Covers: 1067x549
+   ========================================================= */
+@media only screen and (max-width: 1100px) {
+  .contactus-container {
+    min-height: auto;
+    margin-top: 50px;
+  }
+
+  .contactus-content {
+    padding: 28px 16px;
+    gap: 24px;
+  }
+
+  .contactus-left,
+  .contactus-right {
+    padding: 0 12px;
+  }
+
+  .contactus-right.light {
+    padding: 22px 18px;
+  }
+
+  .contactus-right textarea {
+    min-height: 120px;
+  }
+}
+
+/* =========================================================
+   4. TABLETS (769px – 1024px)
+   Covers: 884x1104, 849x549, 816x616
+   ========================================================= */
+@media only screen and (max-width: 1024px) {
+  .contactus-content {
+    gap: 20px;
+    padding: 30px 16px;
   }
 
   .contactus-left {
-    width: 50%;
+    width: 46%;
   }
 
   .contactus-right {
-    width: 50%;
+    width: 54%;
   }
+
+  .contactus-left p {
+    margin-bottom: 28px;
+  }
+}
+
+/* =========================================================
+   5. SMALL TABLETS & LARGE PHONES (481px – 768px)
+   Stacks left info & right form cleanly into 1 column
+   ========================================================= */
+@media screen and (max-width: 768px) {
+  .contactus-container {
+    margin-top: 40px;
+    min-height: auto;
+  }
+
+  .contactus-content {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 24px 16px;
+    gap: 32px;
+  }
+
+  .contactus-left,
+  .contactus-right {
+    width: 100%;
+    padding: 0;
+  }
+
+  .contactus-right.light {
+    padding: 24px 20px;
+    border-radius: 24px;
+  }
+
   .contactus-right form {
-    margin: 0 auto 0 0;
+    max-width: 100%;
   }
 
   .contactus-left h1 {
-    margin-bottom: 50px;
+    margin-bottom: 18px;
   }
-  .popup-message {
-    position: fixed;
-    top: 100px;
-    left: 50%;
-    width: 90%;
-    max-width: 350px;
-    text-align: center;
-    white-space: normal; /* Permits text wrapping on small displays */
-    z-index: 9999;
+
+  .contactus-left p {
+    margin-bottom: 24px;
+  }
+
+  .contactus-email {
+    margin-bottom: 24px;
+  }
+}
+
+/* =========================================================
+   6. PORTRAIT PHONES (351px – 480px)
+   Covers: 360x800, 380x800, 390x844, 412x915, 430x932
+   ========================================================= */
+@media screen and (max-width: 480px) {
+  .contactus-container {
+    margin-top: 30px;
+  }
+
+  .contactus-content {
+    padding: 20px 14px;
+    gap: 26px;
+  }
+
+  .contactus-left h1 {
+    font-size: 28px;
+    margin-bottom: 14px;
+  }
+
+  .contactus-left p {
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+  }
+
+  .contactus-email {
+    margin-bottom: 20px;
+  }
+
+  .contactus-email a {
+    font-size: 0.92rem;
+  }
+
+  .contactus-social {
+    gap: 14px;
+  }
+
+  .contactus-right.light {
+    padding: 20px 16px;
+    border-radius: 20px;
+  }
+
+  .contactus-right input,
+  .contactus-right textarea {
+    padding: 12px 14px;
+    margin-bottom: 16px;
+  }
+
+  .contactus-right textarea {
+    min-height: 130px;
+  }
+}
+
+/* =========================================================
+   7. EXTRA-SMALL PHONES (0px – 350px)
+   Covers: 320x568 (iPhone SE)
+   ========================================================= */
+@media screen and (max-width: 350px) {
+  .contactus-content {
+    padding: 16px 10px;
+    gap: 22px;
+  }
+
+  .contactus-left h1 {
+    font-size: 24px;
+  }
+
+  .contactus-left p {
+    font-size: 0.9rem;
+  }
+
+  .contactus-email a {
+    font-size: 0.85rem;
+  }
+
+  .contactus-social {
+    gap: 10px;
+  }
+
+  .contactus-social a {
+    width: 38px;
+    height: 38px;
+    font-size: 21px;
+  }
+
+  .contactus-right.light {
+    padding: 16px 12px;
+    border-radius: 16px;
+  }
+
+  .contactus-right input,
+  .contactus-right textarea {
+    padding: 10px 12px;
+    margin-bottom: 14px;
   }
 }

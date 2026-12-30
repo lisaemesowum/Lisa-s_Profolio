@@ -22,9 +22,22 @@ function ContactUs({ theme }) {
       return;
     }
     emailjs
-      .sendForm("service_i33qmll", "template_lkrn0qc", form.current, {
-        publicKey: "gpb3DQfzi2dDedi57",
-      })
+      .send(
+        "service_i33qmll",
+        "template_lkrn0qc",
+        {
+          from_name: name,
+          from_email: email,
+          from_message: message,
+          reply_to: email,
+          name,
+          email,
+          message,
+        },
+        {
+          publicKey: "gpb3DQfzi2dDedi57",
+        },
+      )
       .then(
         () => {
           setPopup("✅ Your message has been sent successfully!");
@@ -32,6 +45,7 @@ function ContactUs({ theme }) {
           form.current.reset(); // clear form
         },
         (error) => {
+          console.error("EmailJS failed to send the contact form:", error);
           setPopup("❌ Failed to send message. Please try again.");
           setTimeout(() => setPopup(""), 4000); // hide after 4s
         },
