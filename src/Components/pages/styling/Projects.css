@@ -1,30 +1,41 @@
+/* =========================================================
+   1. BASE / DESKTOP STYLES (Above 1200px)
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 .projects-container {
   width: 100%;
   min-height: 100vh;
   display: flex;
   overflow: hidden;
   flex-direction: column;
-  padding: min(5em, 8%);
+  padding: 60px 5%;
 }
+
 .projects-content {
   display: flex;
   justify-content: center;
   align-items: center;
   flex-direction: column;
   width: 100%;
-  padding: 40px 20px;
+  padding: 32px 20px;
 }
+
 .projects-content h1 {
-  font-size: clamp(24px, 5vw, 40px);
+  font-size: clamp(26px, 5vw, 40px);
   font-weight: 700;
-  margin: 0 0 20px 0;
-  margin-bottom: 20px;
+  margin: 0 0 18px 0;
   text-align: center;
-  color: white;
+  color: gold;
 }
+
 .projects-content .projects-subtitle {
   font-size: clamp(16px, 2.5vw, 19px);
-  margin-bottom: 30px;
+  margin: 0 0 28px 0;
   font-style: italic;
   text-align: center;
   line-height: 1.6;
@@ -32,55 +43,85 @@
   max-width: 800px;
   color: white;
 }
-.projects-subtitle.light {
-  color: black;
+
+.dark .projects-content .projects-subtitle {
+  color: #333;
 }
+
+.projects-subtitle.light {
+  color: white;
+}
+
+/* Filter Buttons Row */
 .project-old-new {
   width: 100%;
+  max-width: 700px;
   display: flex;
-  justify-content: space-evenly;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
   padding: 10px 0 30px 0;
-  gap: 15px;
+  gap: 14px;
 }
+
 .project-old-new button {
-  width: 100%;
+  flex: 1 1 130px;
   max-width: 160px;
-  padding: 0.8rem 1.5rem;
-  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  min-height: 44px;
+  padding: 0.75rem 1.25rem;
+  font-size: clamp(0.9rem, 2vw, 1.05rem);
   cursor: pointer;
-  border-radius: 6px;
+  border-radius: 8px;
   border: none;
   background-color: #e0e0e0;
   color: #333;
-  transition: all 0.2s ease;
+  font-weight: 600;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease;
 }
+
 .project-old-new.light button {
-  background-color: black;
+  background-color: rgba(255, 255, 255, 0.904);
+  color: #6b3f1f;
+  font-weight: 800;
+}
+
+.dark .project-old-new button {
+  background-color: #6b3f1f;
   color: gold;
 }
+
 .project-old-new button.active {
   background-color: gold;
-  color: #fff;
-  font-weight: 600;
-  box-shadow: 0 4px 10px rgba(0, 112, 243, 0.2);
+  color: #1a1a1a;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(255, 215, 0, 0.25);
 }
+
 .project-old-new.light button.active {
   background-color: rgb(0, 0, 0);
+  color: gold;
 }
+
 /* Display Canvas Wrapper */
 .project-list-display {
   width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
 }
+
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 25px;
   width: 100%;
 }
+
 .project-card {
   background: #fff;
-  border-radius: 12px;
+  border-radius: 14px;
   overflow: hidden;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
   display: flex;
@@ -90,30 +131,38 @@
     transform 0.3s ease,
     box-shadow 0.3s ease;
 }
+
 .project-card.light {
   background: black;
-  box-shadow: 0 4px 15px rgba(243, 229, 229, 0.534);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  box-shadow: 0 4px 15px rgba(243, 229, 229, 0.2);
 }
+
 .project-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
 }
-/* Card Images & Placeholders */
+
+/* Card Images */
 .project-image-wrapper {
   width: 100%;
-  height: 180px;
+  height: 190px;
   background-color: #f7f7f7;
   overflow: hidden;
   border-bottom: 1px solid #eee;
 }
+
 .project-image-wrapper.light {
   background-color: black;
-  border-bottom: 1px solid black;
+  border-bottom: 1px solid #222;
 }
+
 .project-image-wrapper img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center top;
+  display: block;
 }
 
 /* Card Content Details */
@@ -125,10 +174,12 @@
 }
 
 .project-info h3 {
-  margin: 0 0 12px 0;
-  font-size: 1.3rem;
+  margin: 0 0 10px 0;
+  font-size: 1.25rem;
   color: #222;
+  line-height: 1.3;
 }
+
 .project-info.light h3 {
   color: gold;
 }
@@ -136,8 +187,10 @@
 .project-info p {
   margin: 6px 0;
   font-size: 0.95rem;
+  line-height: 1.55;
   color: #555;
 }
+
 .project-info.light p {
   color: white;
 }
@@ -145,25 +198,41 @@
 .project-info strong {
   color: #333;
 }
+
 .project-info.light strong {
   color: gold;
 }
 
 /* Dynamic Button/Link inside card */
 .project-info a {
-  display: block;
-  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
   margin-top: auto;
-  padding: 12px;
+  padding-top: 12px;
+  padding-bottom: 12px;
   background-color: gold;
-  color: #fff;
+  color: #1a1a1a;
   text-decoration: none;
-  border-radius: 6px;
-  font-weight: 600;
-  transition: background-color 0.2s ease;
+  border-radius: 8px;
+  font-weight: 700;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+/* Gives spacing between last paragraph and button */
+.project-info p:last-of-type {
+  margin-bottom: 18px;
 }
 
 .project-info a:hover {
+  background-color: #1a1a1a;
+  color: gold;
+}
+
+.project-info.light a:hover {
   background-color: white;
   color: black;
 }
@@ -177,4 +246,192 @@
   color: #aaa;
   font-size: 1.1rem;
   text-align: center;
+}
+
+/* =========================================================
+   2. COMPACT DESKTOPS & LAPTOPS (1101px – 1200px)
+   ========================================================= */
+@media only screen and (max-width: 1200px) {
+  .projects-container {
+    min-height: auto;
+    padding: 48px 32px;
+  }
+
+  .project-grid {
+    gap: 20px;
+  }
+}
+
+/* =========================================================
+   3. NARROW LAPTOPS & SHORT WINDOWS (1025px – 1100px)
+   Covers: 1067x549
+   ========================================================= */
+@media only screen and (max-width: 1100px) {
+  .projects-container {
+    min-height: auto;
+    padding: 36px 24px;
+  }
+
+  .projects-content {
+    padding: 20px 12px;
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .project-image-wrapper {
+    height: 165px;
+  }
+
+  .project-info {
+    padding: 16px;
+  }
+}
+
+/* =========================================================
+   4. TABLETS (769px – 1024px)
+   Covers: 884x1104, 849x549, 816x616
+   ========================================================= */
+@media only screen and (max-width: 1024px) {
+  .projects-container {
+    padding: 36px 20px;
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(2, 1fr); /* 2 clean columns on tablets */
+    gap: 20px;
+  }
+
+  .project-image-wrapper {
+    height: 185px;
+  }
+}
+
+/* =========================================================
+   5. SMALL TABLETS & LARGE PHONES (481px – 768px)
+   ========================================================= */
+@media screen and (max-width: 768px) {
+  .projects-container {
+    padding: 30px 16px;
+  }
+
+  .projects-content {
+    padding: 16px 8px;
+  }
+
+  .project-old-new {
+    padding: 6px 0 22px 0;
+    gap: 10px;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr; /* Single column cards */
+    gap: 18px;
+  }
+
+  .project-image-wrapper {
+    height: 200px;
+  }
+}
+
+/* =========================================================
+   6. PORTRAIT PHONES (351px – 480px)
+   Covers: 360x800, 380x800, 390x844, 412x915, 430x932
+   ========================================================= */
+@media screen and (max-width: 480px) {
+  .projects-container {
+    padding: 24px 12px;
+  }
+
+  .projects-content {
+    padding: 12px 4px;
+  }
+
+  .projects-content h1 {
+    font-size: 24px;
+    margin-bottom: 12px;
+  }
+
+  .projects-content .projects-subtitle {
+    font-size: 15px;
+    margin-bottom: 20px;
+  }
+
+  .project-old-new {
+    gap: 8px;
+    padding-bottom: 18px;
+  }
+
+  .project-old-new button {
+    flex: 1 1 45%;
+    max-width: none;
+    padding: 0.65rem 0.75rem;
+    font-size: 0.9rem;
+  }
+
+  .project-grid {
+    gap: 16px;
+  }
+
+  .project-card {
+    border-radius: 12px;
+  }
+
+  .project-image-wrapper {
+    height: 175px;
+  }
+
+  .project-info {
+    padding: 16px;
+  }
+
+  .project-info h3 {
+    font-size: 1.15rem;
+  }
+
+  .project-info p {
+    font-size: 0.9rem;
+  }
+}
+
+/* =========================================================
+   7. EXTRA-SMALL PHONES (0px – 350px)
+   Covers: 320x568 (iPhone SE)
+   ========================================================= */
+@media screen and (max-width: 350px) {
+  .projects-container {
+    padding: 20px 8px;
+  }
+
+  .projects-content h1 {
+    font-size: 21px;
+  }
+
+  .projects-content .projects-subtitle {
+    font-size: 14px;
+  }
+
+  .project-old-new button {
+    flex: 1 1 100%; /* Stacks filter buttons cleanly on 320px */
+    font-size: 0.85rem;
+    padding: 0.6rem;
+  }
+
+  .project-image-wrapper {
+    height: 150px;
+  }
+
+  .project-info {
+    padding: 14px 12px;
+  }
+
+  .project-info h3 {
+    font-size: 1.05rem;
+  }
+
+  .project-info p {
+    font-size: 0.85rem;
+  }
 }

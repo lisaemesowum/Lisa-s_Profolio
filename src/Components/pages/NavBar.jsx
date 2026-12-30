@@ -63,7 +63,7 @@ function NavBar({ theme, setTheme }) {
           {theme === "light" ? (
             <MdLightMode className="LightMODE" />
           ) : (
-            <MdDarkMode className="DarkMODE" />
+            <MdDarkMode className="DarkMODE" color="#6b3f1f" />
           )}
         </button>
 
