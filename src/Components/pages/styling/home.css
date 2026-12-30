@@ -216,27 +216,26 @@
   .home-fullstack {
     margin-top: 20px;
   }
-  /* .container {
-    background-position: right -10px bottom -30px;
-    background-size: auto 40%;
-    min-height: 620px;
-  } */
+
   .container {
     min-height: 460px;
     background-size: auto 250px;
     background-position: left -11px bottom -10px;
   }
   .buttons-container {
-    flex-direction: column; /* Stacks the 2 buttons cleanly on phones */
+    flex-direction: column;
     width: 100%;
     gap: 12px;
     margin-top: 5px;
+    /* background-color: #b87333; */
+    padding-right: 30px;
   }
   .viewwork-container,
   .Buy-container {
     width: 100%;
     display: flex;
     justify-content: center;
+    align-items: center;
   }
 
   .viewwork-container button,
@@ -244,7 +243,7 @@
     width: 100%;
     max-width: 300px;
     padding: 13px 20px;
-    font-size: 13px;
+    font-size: 15px;
   }
 }
 @media screen and (max-width: 350px) {
