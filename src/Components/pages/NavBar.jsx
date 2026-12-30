@@ -86,9 +86,11 @@ function NavBar({ theme, setTheme }) {
         </button>
 
         {/* hire me button */}
-        <button className="nav-hirebtn" onClick={closeNavbar}>
-          Hire Me <FaHandPointRight />
-        </button>
+        <a href="/Contact" onClick={closeNavbar}>
+          <button className="nav-hirebtn">
+            Hire Me <FaHandPointRight />
+          </button>
+        </a>
       </nav>
       <button className="nav-btn" onClick={showNavbar}>
         <FaBars />

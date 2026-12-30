@@ -98,6 +98,14 @@ nav ul li a.active {
   font-family: Verdana, Geneva, Tahoma, sans-serif;
   transition: all 0.3s ease-in-out;
   cursor: pointer;
+  text-decoration: none;
+}
+a:has(.nav-hirebtn),
+.nav-hirebtn {
+  text-decoration: none;
+}
+.nav-hirebtn {
+  text-decoration: none;
 }
 .nav-hirebtn:hover {
   background-color: #b87333;
