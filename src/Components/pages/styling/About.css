@@ -5,28 +5,37 @@
   display: flex;
   overflow: hidden;
   flex-direction: column;
-  padding: 10px;
+  padding: 16px;
+  gap: 2rem;
 }
 /* left image ---------- */
 .about-image {
   position: relative;
   width: 100%;
-  min-height: 350px;
+  height: 420px;
   overflow: hidden;
   background-color: rgba(255, 217, 0, 0.644);
   border-radius: 20px;
 }
+.about-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, transparent 55%);
+  pointer-events: none;
+}
 .about-image.light {
   background-color: white;
-  width: 400px;
+  width: 100%;
+  max-width: 400px;
+  margin-inline: auto;
 }
 .about-image img {
-  /* max-width: 300px; */
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
   display: block;
+  object-position: center top;
 }
 
 /* Name on image */
@@ -60,7 +69,7 @@
 .about-content {
   width: 100%;
   /* min-height: 100vh; */
-  padding: 40px 24px;
+  /* padding: 40px 24px; */
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -81,6 +90,7 @@
   font-weight: 500;
   letter-spacing: -2px;
   color: white;
+  flex-wrap: wrap;
 }
 .about-text.light {
   color: white;
@@ -99,13 +109,15 @@
 /* ----------------------- social -------------------- */
 .social-links {
   display: flex;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 28px;
 }
 .social-links.light a {
   color: aliceblue;
 }
 .social-links a {
-  width: 35px;
+  width: 44px;
   height: 35px;
   display: flex;
   align-items: center;
@@ -123,7 +135,6 @@
 }
 /* -------------------------------------------- about jourey -------------------------------- */
 .aboutjourney {
-  /* background-color: aliceblue; */
   padding: 2rem;
   border-radius: 50px;
   max-width: 400px;
@@ -143,15 +154,15 @@
   position: relative;
   padding-left: 2.5rem;
 }
-/* .myjourney-about::before {
+.myjourney-about::before {
   content: "";
   position: absolute;
   left: 11px;
   top: 6px;
-  bottom: 45px;
+  bottom: 12px;
   width: 2px;
-  background-color: linear-gradient(to bottom, #f5a623, #1d1470);
-} */
+  background: linear-gradient(to bottom, #f5a623, rgba(245, 166, 35, 0.2));
+}
 .timeline-item {
   position: relative;
   margin-bottom: 1.75rem;
@@ -190,17 +201,146 @@
   line-height: 1.9rem;
   font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
 }
+
+/* ------------------------ DARK MODE --------------------------- */
+
+.dark .about-content h1 {
+  color: #111;
+}
+.dark .about-content p {
+  color: #000;
+}
+.dark .timeline-content p {
+  color: #111;
+}
+.dark .timeline-marker {
+  color: aliceblue;
+}
+
+/* ================================== */
 /* ----------------------- Desktop Breakpoint -------------------- */
+
+/* =========================================================
+   SMALL LAPTOPS & COMPACT DESKTOPS (1025px – 1200px)
+   Covers: 1067x549, 1152x864, 1200px split-screen windows
+   ========================================================= */
+
+@media only screen and (max-width: 1024px) {
+  .about-container {
+    flex-direction: column;
+    min-height: auto;
+    padding: 24px;
+    gap: 2.25rem;
+  }
+
+  .about-image,
+  .about-image.light {
+    width: 100%;
+    max-width: 100%;
+    height: 460px;
+    min-height: auto;
+    border-radius: 32px;
+  }
+
+  .image-name {
+    left: 30px;
+    bottom: 30px;
+  }
+
+  .image-name h2 {
+    font-size: 42px;
+  }
+
+  .about-content {
+    width: 100%;
+    min-height: auto;
+    padding: 10px 16px;
+  }
+
+  .about-content h1 {
+    font-size: 42px;
+    margin-bottom: 16px;
+  }
+
+  .about-content p {
+    max-width: 100%;
+    font-size: 1.05rem;
+  }
+
+  .aboutjourney {
+    max-width: 100%;
+    padding: 2rem;
+    border-radius: 32px;
+  }
+}
+/* @media only screen and (max-width: 1200px) {
+  .about-container {
+    margin-top: 50px;
+    min-height: auto; 
+    padding: 18px;
+  }
+
+  .about-image,
+  .about-image.light {
+    width: 45%;
+    min-height: 480px;
+    border-radius: 38px;
+  }
+
+  .image-name {
+    left: 30px;
+    bottom: 32px;
+  }
+
+  .image-name h2 {
+    font-size: 38px;
+  }
+
+  .about-content {
+    width: 55%;
+    min-height: auto;
+    padding: 28px 36px; 
+  }
+
+  .about-content h1 {
+    font-size: 40px;
+    margin-bottom: 16px;
+  }
+
+  .about-content p {
+    font-size: 0.98rem;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .aboutjourney {
+    max-width: 100%;
+    padding: 1.5rem;
+    border-radius: 30px;
+  }
+
+  .timeline-item {
+    margin-bottom: 1.25rem;
+  }
+} */
+
 @media (min-width: 992px) {
   .about-container {
-    flex-direction: row; /* Shifts items side-by-side */
+    flex-direction: row;
+    align-items: stretch;
+    gap: 0;
+    padding: 20px;
   }
 
   .about-image {
     width: 50%;
     height: auto;
-    min-height: 100vh;
+    min-height: 85vh;
     border-radius: 50px;
+  }
+  .about-image.light {
+    width: 50%;
+    max-width: none;
   }
 
   .image-name {
@@ -208,7 +348,7 @@
     bottom: 55px;
   }
   .image-name h2 {
-    font-size: clamp(30px, 4vw, 55px);
+    font-size: clamp(32px, 3.8vw, 55px);
   }
 
   .about-content {
@@ -219,5 +359,189 @@
 
   .about-content h1 {
     font-size: clamp(35px, 4vw, 55px);
+  }
+}
+@media screen and (max-width: 768px) {
+  .about-container {
+    margin-top: 50px;
+    padding: 18px;
+    gap: 1.75rem;
+  }
+
+  .about-image,
+  .about-image.light {
+    height: 380px;
+    border-radius: 24px;
+  }
+
+  .image-name {
+    left: 22px;
+    bottom: 22px;
+  }
+
+  .image-name h2 {
+    font-size: 36px;
+  }
+
+  .image-name p {
+    font-size: 14px;
+    letter-spacing: 2px;
+  }
+
+  .about-content {
+    padding: 0 6px;
+  }
+
+  .about-content h1 {
+    font-size: 36px;
+    margin-bottom: 14px;
+  }
+
+  .about-content p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+
+  .aboutjourney {
+    padding: 1.1rem;
+    border-radius: 26px;
+  }
+  .timeline-content p {
+    font-size: 1.1rem;
+  }
+}
+@media screen and (max-width: 480px) {
+  .about-container {
+    margin-top: 40px;
+    padding: 12px;
+    gap: 1.5rem;
+  }
+
+  .about-image,
+  .about-image.light {
+    height: 330px;
+    border-radius: 20px;
+  }
+
+  .image-name {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .image-name h2 {
+    font-size: 30px;
+    letter-spacing: -1px;
+  }
+
+  .image-name p {
+    font-size: 13px;
+    letter-spacing: 1.5px;
+  }
+
+  .about-content {
+    padding: 0 4px;
+  }
+
+  .about-content h1 {
+    font-size: 30px;
+    letter-spacing: -1px;
+  }
+
+  .about-content p {
+    font-size: 0.95rem;
+    margin-bottom: 14px;
+  }
+
+  .social-links {
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .aboutjourney {
+    padding: 1.35rem;
+    border-radius: 22px;
+  }
+
+  .aboutjourney h1 {
+    font-size: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .timeline-content p {
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+}
+
+@media screen and (max-width: 350px) {
+  .about-container {
+    margin-top: 30px;
+    padding: 8px;
+    gap: 1.25rem;
+  }
+
+  .about-image,
+  .about-image.light {
+    height: 270px;
+    border-radius: 16px;
+  }
+
+  .image-name {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .image-name h2 {
+    font-size: 25px;
+  }
+
+  .image-name p {
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+
+  .about-content h1 {
+    font-size: 26px;
+  }
+
+  .about-content p {
+    font-size: 0.9rem;
+  }
+
+  .social-links a {
+    width: 38px;
+    height: 38px;
+    font-size: 20px;
+  }
+
+  .aboutjourney {
+    padding: 1rem;
+    border-radius: 18px;
+  }
+
+  .myjourney-about {
+    padding-left: 1.85rem;
+  }
+
+  .myjourney-about::before {
+    left: 9px;
+  }
+
+  .timeline-marker {
+    left: -1.85rem;
+    width: 20px;
+    height: 20px;
+    font-size: 0.7rem;
+  }
+
+  .timeline-content .year {
+    font-size: 0.95rem;
+  }
+
+  .timeline-content p {
+    font-size: 0.84rem;
+    line-height: 1.5;
   }
 }
